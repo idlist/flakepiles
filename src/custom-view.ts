@@ -41,7 +41,7 @@ function createAppMeta(): PluginMeta {
 
 export type FlakeEditType = 'none' | 'new' | 'edit'
 
-export type FlakeType = 'normal' | 'code' | 'image'
+export type FlakeType = 'default' | 'code' | 'image'
 
 export class FlakepileView extends TextFileView {
   plugin: FlakepilesPlugin
@@ -209,7 +209,7 @@ export class FlakepileView extends TextFileView {
   /* Content Renderer */
 
   async renderContent($anchor: HTMLElement, content: string): Promise<FlakeType> {
-    if (!this.file) return 'normal'
+    if (!this.file) return 'default'
     const sourcePath = this.file.path
 
     // Render the markdown using Obsidian's internal renderer.
@@ -227,7 +227,7 @@ export class FlakepileView extends TextFileView {
     if (flakeType === 'image') {
       this.expandImageFlake($anchor)
     }
-    if (flakeType === 'normal') {
+    if (flakeType === 'default') {
       this.postprocessMarkdown($anchor)
     }
 
@@ -235,14 +235,14 @@ export class FlakepileView extends TextFileView {
   }
 
   private detectFlakeType($anchor: HTMLElement): FlakeType {
-    if ($anchor.childNodes.length !== 1) return 'normal'
+    if ($anchor.childNodes.length !== 1) return 'default'
 
     const $root = $anchor.childNodes.item(0)
-    if (!$root || !$root.instanceOf(HTMLElement)) return 'normal'
+    if (!$root || !$root.instanceOf(HTMLElement)) return 'default'
 
     if (this.isCodeFlake($root)) return 'code'
     if (this.isImageFlake($root)) return 'image'
-    return 'normal'
+    return 'default'
   }
 
   private isCodeFlake($root: HTMLElement): boolean {

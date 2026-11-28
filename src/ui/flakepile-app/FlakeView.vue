@@ -2,6 +2,8 @@
 import type { FlakepilePluginRef, FlakeType } from '@/custom-view'
 import type { Flake, FlakeLabelColor, FlakepileAdaptiveFlow } from '@/schemes/common'
 import type { FlakepileLabelsRef, FlakepileMetaRef } from '@/ui/FlakepileApp.vue'
+import LabelsBadge from '@/ui/labels/LabelsBadge.vue'
+import { processNoCopy } from '@/ui/logic/copy.ts'
 import { useCssIf, useCssWith } from '@/use'
 import { getScrollbarHeight } from '@/utils'
 import { ObIcon } from '@/wrappers'
@@ -10,7 +12,6 @@ import { useResizeObserver, useThrottleFn } from '@vueuse/core'
 import dayjs from 'dayjs'
 import { Keymap, Notice } from 'obsidian'
 import { computed, inject, nextTick, onMounted, ref, shallowRef, useTemplateRef, watchEffect } from 'vue'
-import LabelsBadge from '../labels/LabelsBadge.vue'
 import FlakeFrame from './FlakeFrame.vue'
 
 const props = withDefaults(
@@ -38,7 +39,7 @@ const labels = inject('labels') as FlakepileLabelsRef
 const $scrollable = useTemplateRef('$scrollable')
 const $anchor = useTemplateRef('$anchor')
 const $meta = useTemplateRef('$meta')
-const flakeType = ref<FlakeType>('normal')
+const flakeType = ref<FlakeType>('default')
 
 /* Dynamic Sizing */
 
@@ -174,15 +175,21 @@ watchEffect(() => {
 async function copyContent() {
   let content = props.flake.content
 
-  // If the Flake only contains one block of code,
-  // copy only the content of the code.
   if (flakeType.value === 'code') {
+    // If the Flake only contains one block of code,
+    // copy only the content of the code.
+
     const raw = content.trim()
     const first = raw.indexOf('\n')
     const last = raw.lastIndexOf('\n')
 
     if (first === -1 || first >= last) content = ''
     content = raw.slice(first + 1, last)
+  } else {
+    // Skip copying the content surronded by
+    // `<!-- nocopy --><!-- /nocopy -->`.
+
+    content = processNoCopy(content)
   }
 
   try {
