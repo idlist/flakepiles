@@ -1,14 +1,53 @@
 import type { Flake, FlakeLabel, FlakepileMeta } from '@/schemes/common'
 import { prepareSimpleSearch } from 'obsidian'
 
-const headingPattern = /^ {0,3}(#{1,6})(?=[ \t]|$)/
-
 type FlakeComparator = (a: Flake, b: Flake) => number
 
+const regexHeading = /^ {0,3}(#{1,6})(?=[ \t]|$)/
+
+function detectFirstLine(content: string): string {
+  const regexBlank = /\s+/y
+  const markerCommentOpen = '<!--'
+  const markerCommentClose = '-->'
+
+  let prevCursor = 0
+  let cursor = 0
+
+  while (cursor < content.length) {
+    // Skip blank characters.
+    regexBlank.lastIndex = cursor
+    const matchBlank = regexBlank.exec(content)
+
+    if (matchBlank != null) {
+      cursor = matchBlank.index + matchBlank[0].length
+    }
+
+    // Skip HTML comments.
+    if (content.startsWith(markerCommentOpen, cursor)) {
+      const indexClose = content.indexOf(
+        markerCommentClose,
+        cursor + markerCommentOpen.length,
+      )
+
+      // If no close marker, then the markdown is malformed.
+      // No "first line" in this case.
+      if (indexClose == -1) return ''
+
+      cursor = indexClose + markerCommentClose.length
+    }
+
+    if (prevCursor === cursor) break
+    prevCursor = cursor
+  }
+
+  let indexLineEnd = content.indexOf('\n', cursor)
+  if (indexLineEnd === -1) indexLineEnd = content.length
+  return content.slice(cursor, indexLineEnd)
+}
+
 function tryGetHeadingLevel(content: string): number | null {
-  const firstLf = content.indexOf('\n')
-  const firstLine = firstLf === -1 ? content : content.slice(0, firstLf)
-  return headingPattern.exec(firstLine)?.[1]?.length ?? null
+  const firstLine = detectFirstLine(content)
+  return regexHeading.exec(firstLine)?.[1]?.length ?? null
 }
 
 const contentComparator: FlakeComparator = (a, b) => {
