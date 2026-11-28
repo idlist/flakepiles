@@ -1,5 +1,6 @@
 import type { Flake, FlakeLabel, FlakepileMeta } from '@/schemes/common'
 import { prepareSimpleSearch } from 'obsidian'
+import { parseQuery } from './query-parser'
 
 type FlakeComparator = (a: Flake, b: Flake) => number
 
@@ -31,7 +32,7 @@ function detectFirstLine(content: string): string {
 
       // If no close marker, then the markdown is malformed.
       // No "first line" in this case.
-      if (indexClose == -1) return ''
+      if (indexClose === -1) return ''
 
       cursor = indexClose + markerCommentClose.length
     }
@@ -99,41 +100,13 @@ function getFlakeComparator(meta: FlakepileMeta): FlakeComparator {
 
 type MaybeSimpleSearch = ReturnType<typeof prepareSimpleSearch> | null
 
-function preprocessQuery(query: string) {
-  const tokens = query.split(/\s+/).filter((t) => !!t)
-  const contentQuery: string[] = []
-  const labelQuery: string[] = []
-
-  for (const token of tokens) {
-    if (token.startsWith('\\@')) {
-      const unescaped = token.slice(1)
-      contentQuery.push(unescaped)
-    } else if (token.startsWith('@label:')) {
-      const label = token.slice(7)
-
-      if (label !== '') {
-        labelQuery.push(label)
-      } else {
-        contentQuery.push(token)
-      }
-    } else {
-      contentQuery.push(token)
-    }
-  }
-
-  return {
-    contentQuery: contentQuery.join(' '),
-    labelQuery: labelQuery.join(' '),
-  }
-}
-
 export function arrangeFlakes(
   flakes: Flake[],
   meta: FlakepileMeta,
   labels: Map<string, FlakeLabel>,
   query: string,
 ): Flake[] {
-  const { contentQuery, labelQuery } = preprocessQuery(query)
+  const { contentQuery, labelQuery } = parseQuery(query)
 
   let contentSearch: MaybeSimpleSearch = null
   if (contentQuery !== '') contentSearch = prepareSimpleSearch(contentQuery)
