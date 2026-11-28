@@ -1,9 +1,17 @@
 /*
  * Query Syntax:
- * \ - Escape character. e.g., \\ gives single \.
- * "precise match" - Precise match.
- * label:() - Search for label name, () for multiple keywords on one label.
- * "label:" - Search for "label:" literal. Other key:value syntaxes follows.
+ * - Spaces are AND. Does not support OR and - (negative) for now.
+ *
+ * "quoted keywords" - Exact substring match.
+ *   - \" -> ", \\ -> \ inside a quote.
+ *   - Unlike Obsidian, this does not care about word boundaries.
+ * type:value - Filter by target type.
+ *   - Supports type:a, type:(a b), type:"a b", type:("a b" c)
+ *   - type:(a b) matches a single value containing both "a" and "b",
+ *     whereas type:a type:b can match across different values of that type.
+ *   - Literal () inside type:() needs to be quoted.
+ * "type:value" - Search for "type:value" literal.
+ *   - Only needed if the type is in the targets.
  */
 
 export function parseQuery(query: string) {
