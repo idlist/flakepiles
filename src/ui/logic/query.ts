@@ -1,6 +1,6 @@
 import type { Flake, FlakeLabel, FlakepileMeta } from '@/schemes/common'
 import { prepareSimpleSearch } from 'obsidian'
-import { parseQuery } from './query-parser'
+import { parseQueryOld } from './query-parser'
 
 type FlakeComparator = (a: Flake, b: Flake) => number
 
@@ -106,7 +106,7 @@ export function arrangeFlakes(
   labels: Map<string, FlakeLabel>,
   query: string,
 ): Flake[] {
-  const { contentQuery, labelQuery } = parseQuery(query)
+  const { contentQuery, labelQuery } = parseQueryOld(query)
 
   let contentSearch: MaybeSimpleSearch = null
   if (contentQuery !== '') contentSearch = prepareSimpleSearch(contentQuery)

@@ -68,7 +68,7 @@ These are something I want to achieve if I've completed the core features and st
 ## Non-goals
 
 - Freedom / manual layout and sorting (consider using Canvas)
-- Very large Flakepile support (not impossible, but lots of work)
+- Virtual scrolling (not impossible, but lots of work)
 - Live editing of a Flake (consider copying it to an editor and then back)
 - Cross-file searching / Obsidian-wise searching (restricted by API)
 - Global search indexing (restricted by API)
