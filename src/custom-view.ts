@@ -376,8 +376,8 @@ export class FlakepileView extends TextFileView {
 
   /* Flake Management */
 
-  addFlake(): string | null {
-    if (!this.flakepile.value) return null
+  addFlake(): string | undefined {
+    if (!this.flakepile.value) return
 
     const flakes = this.flakepile.value.flakes
     flakes.push(createFlake())

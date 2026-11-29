@@ -161,7 +161,7 @@ const hasFlakeToDisplay = computed(() => flakesArranged.value.length !== 0)
 
 async function newFlake() {
   const flakeId = plugin.addFlake()
-  if (!flakeId) return
+  if (flakeId == null) return
 
   flakeEditType.value = 'new'
   flakeIdUnderEdit.value = flakeId

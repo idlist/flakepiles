@@ -17,10 +17,8 @@ function detectFirstLine(content: string): string {
   while (cursor < content.length) {
     // Skip blank characters.
     regexBlank.lastIndex = cursor
-    const matchBlank = regexBlank.exec(content)
-
-    if (matchBlank != null) {
-      cursor = matchBlank.index + matchBlank[0].length
+    if (regexBlank.test(content)) {
+      cursor = regexBlank.lastIndex
     }
 
     // Skip HTML comments.
