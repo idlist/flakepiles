@@ -12,7 +12,7 @@
   - Literal `()` inside `()` needs to be quoted.
   - (Breaking) As grouping that targets a single label is supported, multiple `label:keyword` now may search across different labels.
 
-No breaking change on the persistence layer, so I'm pushing
+No breaking change on the persistence layer, so I'm bumping only the minor version.
 
 ## 1.0.3
 
