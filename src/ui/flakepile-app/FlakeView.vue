@@ -232,7 +232,11 @@ const shouldScrollY = computed(() => {
     return heightCache.value > meta.value.maxHeight + 2
   }
   if (props.flow === 'horizontal') {
-    return heightCache.value > props.innerHeight + 2
+    if (flakeType.value === 'image') {
+      return false
+    } else {
+      return heightCache.value > props.innerHeight + 2
+    }
   }
 
   return false
