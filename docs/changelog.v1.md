@@ -1,5 +1,19 @@
 # Changelog for version 1.0
 
+## 1.1.0
+
+- Supported `<!-- nocopy --><!-- /nocopy -->` marker for surrounding texts that are expected to be displayed but are not expected to be copied via the "copy button"
+- When sorting Flakes, titles are now detected by ignoring possible blank characters and HTML comments before them.
+- Search query now goes through a proper parser, and has a somewhat complete syntax.
+  - Supports `""` for exact substring match. This does not consider word boundaries.
+  - `\\` becomes `\`, `\"` becomes `"` inside `""`.
+  - (Breaking) Use `label:keyword` to search for labels.
+  - Supports `label:a`, `label:"a"` (exact match), `label:(a b)` (grouping) and `label:("a" b)` (mixing things together).
+  - Literal `()` inside `()` needs to be quoted.
+  - (Breaking) As grouping that targets a single label is supported, multiple `label:keyword` now may search across different labels.
+
+No breaking change on the persistence layer, so I'm pushing
+
 ## 1.0.3
 
 - Fixed the issue where the "disable filtering" button under label panel is not working.

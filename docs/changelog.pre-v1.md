@@ -36,7 +36,7 @@ The label system.
 - Collapse certain labels on Flakes (those will be displayed as `+N`).
 - Hide Flakes with certain labels from the view.
 - Temporarily show all the hiding Flakes said above.
-- Use `@label:name` to search for Flakes having certain label. The search word cannot include spaces, can only search for a single label, and are combined with OR condition.
+- Use `@label:name` to search for Flakes having certain label. The search word cannot include spaces, can only search for a single label, and are combined with AND condition.
   - e.g., `@label:a @label:c` will match a Flake with the label `abc`, but will not match a Flake with the label `a` and/or `c`.
   - `\@labels:...` searches for the literal `@labels:...`
   - This may get improved in a later version, but for now I don't want to expand it to a full query syntax.
