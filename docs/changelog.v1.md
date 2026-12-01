@@ -2,7 +2,7 @@
 
 ## 1.1.0
 
-- Supported `<!-- nocopy --><!-- /nocopy -->` marker for surrounding texts that are expected to be displayed but are not expected to be copied via the "copy button"
+- Supported `<!-- nocopy --><!-- /nocopy -->` marker for surrounding texts that are expected to be displayed but are not expected to be copied via the "copy" button.
 - When sorting Flakes, titles are now detected by ignoring possible blank characters and HTML comments before them.
 - Search query now goes through a proper parser, and has a somewhat complete syntax.
   - Supports `""` for exact substring match. This does not consider word boundaries.
