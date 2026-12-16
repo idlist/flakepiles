@@ -2,6 +2,6 @@
   "files": [],
   "references": [
     { "path": "./tsconfig.node.json" },
-    { "path": "./tsconfig.obsidian.json" }
+    { "path": "./tsconfig.obsidian.json" },
   ]
 }

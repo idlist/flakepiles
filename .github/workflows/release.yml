@@ -24,7 +24,7 @@ jobs:
       - name: Build plugin
         run: |
           npm install
-          npm run build
+          npm run production
 
       - name: Generate artifact attestation
         uses: actions/attest@v4

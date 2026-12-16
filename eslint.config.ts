@@ -10,6 +10,7 @@ export default defineConfig(
     ignores: [
       'node_modules',
       'dist',
+      'vue-virtual-i18n',
       'vite.config.ts',
       'eslint.config.js',
       'versions.json',

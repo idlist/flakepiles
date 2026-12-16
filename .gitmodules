@@ -1,0 +1,3 @@
+[submodule "vue-virtual-i18n"]
+	path = vue-virtual-i18n
+	url = https://github.com/idlist/vue-virtual-i18n.git

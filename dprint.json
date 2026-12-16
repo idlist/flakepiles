@@ -12,9 +12,9 @@
   "markup": {
   },
   "excludes": [
-    "src/vue",
     "**/node_modules",
-    "**/*-lock.json"
+    "**/*-lock.json",
+    "vue-virtual-i18n"
   ],
   "plugins": [
     "npm:@dprint/typescript@0.96.1",

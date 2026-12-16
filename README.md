@@ -93,9 +93,12 @@ If you want to build the plugin from source, you can clone this repository and:
 
 ```
 npm i
-npm run dev       // Watch mode, works with hot reload [1]
-npm run build:dev // One-time dev build without minification
-npm run build     // Build for production
+npm run update      //
+
+// and then...
+npm run dev         // Watch mode, works with hot reload [1]
+npm run build:dev   // One-time dev build without minification
+npm run production  // Build for production
 ```
 
 [1] [Hot reload](https://github.com/pjeby/hot-reload)

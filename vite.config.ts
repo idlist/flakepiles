@@ -1,3 +1,4 @@
+import virtualI18n from '@idlist/vue-virtual-i18n'
 import vue from '@vitejs/plugin-vue'
 import { builtinModules } from 'node:module'
 import path from 'node:path'
@@ -88,6 +89,12 @@ export default defineConfig(({ mode }) => {
     },
     plugins: [
       vue(),
+      virtualI18n({
+        folder: './src/locales',
+        defaultLocale: 'en',
+        type: 'static',
+        dtsEmitPath: './src/virtual-i18n.d.ts',
+      }),
       copy({ targets: isProd ? getFilesToCopy() : [] }),
     ],
   }
