@@ -27,7 +27,6 @@
   },
   "dependencies": {
     "@floating-ui/vue": "^2.0.1",
-    "@idlist/vue-virtual-i18n": "^1.0.0",
     "@rewl/kit": "^0.1.5",
     "@vueuse/core": "^15.1.0",
     "dayjs": "^1.11.23",
@@ -40,6 +39,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "@idlist/vue-virtual-i18n": "^1.0.0",
     "@types/node": "~24.0.15",
     "@vitejs/plugin-vue": "^6.1.1",
     "@vue/tsconfig": "^0.9.1",

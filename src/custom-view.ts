@@ -3,7 +3,7 @@ import { App, Keymap, MarkdownRenderer, Notice, TextFileView, type WorkspaceLeaf
 import { funnel } from 'remeda'
 import { type App as VueApp, type Component, createApp, reactive, ref, toRaw, watch, type WatchHandle } from 'vue'
 import FlakepileApp from './App.vue'
-import type FlakepilesPlugin from './main.ts'
+import type FlakepilesPlugin from './main'
 import { dbKey, noopAsync, px } from './utils'
 
 import {
