@@ -137,11 +137,11 @@ export default class FlakepilesPlugin extends Plugin {
   }
 
   injectCssMarker() {
-    document.body.addClass('is-flakepile')
+    activeDocument.body.addClass('is-flakepile')
   }
 
   removeCssMarker() {
-    document.body.removeClass('is-flakepile')
+    activeDocument.body.removeClass('is-flakepile')
   }
 
   updateStatusBar() {
