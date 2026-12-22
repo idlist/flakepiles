@@ -1,5 +1,10 @@
 # Changelog for version 1.0
 
+## 1.1.1
+
+- Fixed the issue about height constraints not working when creating a new Flake. [#7](https://github.com/idlist/flakepiles/issues/7)
+- Added height options on mobile.
+
 ## 1.1.0
 
 - Supported `<!-- nocopy --><!-- /nocopy -->` marker for surrounding texts that are expected to be displayed but are not expected to be copied via the "copy" button.
