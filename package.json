@@ -17,7 +17,6 @@
     "build:dev": "vite build --mode development",
     "build": "vite build",
     "update": "git submodule init && git submodule update",
-    "production": "npm run update && npm run build",
     "lint": "eslint .",
     "fmt": "dprint fmt"
   },
