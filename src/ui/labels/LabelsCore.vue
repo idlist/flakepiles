@@ -17,21 +17,21 @@ const labelUnderEdit = ref<string | null>(null)
 
 /* Label Management */
 
-function resetEditingState() {
+function resetEditState() {
   editType.value = 'idle'
   labelUnderEdit.value = null
 }
 
 watch(more, (val) => {
-  if (!val) resetEditingState()
+  if (!val) resetEditState()
 })
 
 onUnmounted(() => {
   more.value = false
-  resetEditingState()
+  resetEditState()
 })
 
-function updateEditingState(type: LabelEditType, id: string) {
+function updateEditState(type: LabelEditType, id: string) {
   editType.value = type
   labelUnderEdit.value = id
 }
@@ -143,8 +143,8 @@ function isSlotActive(index: number) {
             :more="more"
             :state="label.id === labelUnderEdit ? editType : 'idle'"
             :is-dragging="label.id === idDragging"
-            @edit="updateEditingState"
-            @finish="resetEditingState"
+            @edit="updateEditState"
+            @finish="resetEditState"
             @delete="deleteLabel"
             @reorder="startReorder"
           />

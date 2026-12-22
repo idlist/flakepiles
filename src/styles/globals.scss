@@ -71,6 +71,16 @@
   }
 }
 
+.fp-menu-item-mobile {
+  display: grid;
+  grid-template-columns: 1fr;
+
+  > .fp-slider {
+    user-select: text;
+    pointer-events: visible;
+  }
+}
+
 // Dirty CSS selector to heighten specificity.
 .is-tablet button.fp-btn-icon-label {
   padding-left: var(--size-4-3);

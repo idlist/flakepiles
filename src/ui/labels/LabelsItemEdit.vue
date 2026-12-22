@@ -23,16 +23,16 @@ onMounted(() => {
   focused.value = true
 })
 
-function tryFinishEditing() {
+function tryFinishEdit() {
   const success = plugin.updateLabelProps(props.label.id, 'name', nameUnderEdit.value)
   if (success) {
     emit('finish')
   }
 }
 
-function tryFinishEditingOnEnter(event: KeyboardEvent) {
+function tryFinishEditOnEnter(event: KeyboardEvent) {
   if (event.key === 'Enter') {
-    tryFinishEditing()
+    tryFinishEdit()
   }
 }
 </script>
@@ -45,10 +45,10 @@ function tryFinishEditingOnEnter(event: KeyboardEvent) {
       class="expand"
       placeholder="Edit label..."
       ref="$editInput"
-      @keypress="tryFinishEditingOnEnter"
+      @keypress="tryFinishEditOnEnter"
     />
 
-    <button class="fp-btn-icon" @click="tryFinishEditing">
+    <button class="fp-btn-icon" @click="tryFinishEdit">
       <ObIcon name="check" />
     </button>
   </div>

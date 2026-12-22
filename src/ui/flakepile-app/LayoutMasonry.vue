@@ -203,7 +203,7 @@ async function togglePinning(id: string, value: boolean) {
   }
 }
 
-async function startEditing(id: string) {
+async function startEdit(id: string) {
   heightUnderEdit.value = 0
 
   flakeEditType.value = 'edit'
@@ -217,14 +217,14 @@ function updateHeightUnderEdit(height: number) {
   heightUnderEdit.value = height
 }
 
-async function cancelEditing() {
+async function cancelEdit() {
   heightUnderEdit.value = 0
   flakeEditType.value = 'none'
-  resolveMasonry()
+  await resolveMasonry()
 }
 
-async function finishEditing(id: string) {
-  await cancelEditing()
+async function finishEdit(id: string) {
+  await cancelEdit()
   bus.emit('scroll-to', id)
   bus.emit('callout', { id })
 }
@@ -250,7 +250,7 @@ function deleteFlake(id: string) {
       :inner-height="innerHeight"
       :disable-delete="flakeEditType !== 'none'"
       @pin="togglePinning"
-      @edit="startEditing"
+      @edit="startEdit"
       @delete="deleteFlake"
     />
 
@@ -260,8 +260,8 @@ function deleteFlake(id: string) {
       :flake="flakeUnderEdit"
       :inner-height="innerHeight"
       @update-height="updateHeightUnderEdit"
-      @finish="finishEditing"
-      @cancel="cancelEditing"
+      @finish="finishEdit"
+      @cancel="cancelEdit"
     />
   </div>
 </template>

@@ -4,6 +4,7 @@ import type { Flake, FlakeLabel, Flakepile, FlakepileAdaptiveFlow } from '@/sche
 import { useCssWith } from '@/use'
 import { idFloatingArea, type Point, type Rect, type Size } from '@/utils'
 import { refDebounced, useElementBounding, useElementSize, watchThrottled } from '@vueuse/core'
+import { Platform } from 'obsidian'
 import { computed, inject, nextTick, onMounted, provide, ref, useTemplateRef, watch } from 'vue'
 import LayoutMasonry from './flakepile-app/LayoutMasonry.vue'
 import MenuDefault from './flakepile-app/MenuDefault.vue'
@@ -63,7 +64,9 @@ provide('env', env)
 export type EnvironmentRef = typeof env
 
 const flowAdaptive = computed<FlakepileAdaptiveFlow>(() => {
-  return env.value.size === 'small' ? 'mobile' : meta.value.flow
+  if (env.value.size === 'small') return 'mobile'
+  if (Platform.isMobile) return 'mobile'
+  return meta.value.flow
 })
 const withFlow = useCssWith(flowAdaptive, (val) => `-${val}`)
 

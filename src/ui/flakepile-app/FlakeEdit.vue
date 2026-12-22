@@ -107,17 +107,17 @@ const tryCancelling = ref(false)
 
 function tryRequestCancel(event: MouseEvent) {
   if (Keymap.isModifier(event, 'Mod')) {
-    cancelEditing()
+    cancelEdit()
   } else {
     tryCancelling.value = true
   }
 }
 
-function cancelEditing() {
+function cancelEdit() {
   emit('cancel')
 }
 
-function finishEditing() {
+function finishEdit() {
   plugin.updateFlakeContent(props.flake.id, flakeEditType.value, contentUnderEdit.value)
   plugin.updateFlakeLabels(props.flake.id, labelsUnderEdit.value)
 
@@ -258,7 +258,7 @@ const ifAttachingLabels = useCssIf(showAttachLabels, 'fp-invert')
         <button class="fp-btn-icon" @click="selectAll">
           <ObIcon name="scan" />
         </button>
-        <button class="fp-btn-icon" @click="finishEditing">
+        <button class="fp-btn-icon" @click="finishEdit">
           <ObIcon name="check" />
         </button>
       </div>
@@ -271,7 +271,7 @@ const ifAttachingLabels = useCssIf(showAttachLabels, 'fp-invert')
     >
       <button
         class="fp-btn-icon fp-warning flake-edit-cancel"
-        @click="cancelEditing"
+        @click="cancelEdit"
       >
         <ObIcon name="message-circle-question-mark" />
       </button>

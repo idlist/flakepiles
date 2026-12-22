@@ -44,6 +44,8 @@ export type FlakepileFlow = 'vertical' | 'horizontal'
 
 export type FlakepileAdaptiveFlow = FlakepileFlow | 'mobile'
 
+export type FlakeMaxHeightMobile = 'short' | 'medium' | 'full' | 'free'
+
 export type SortCondition = 'createdAt' | 'modifiedAt' | 'content'
 
 export type SortOrder = 'asc' | 'desc'
@@ -58,10 +60,12 @@ export interface FlakepileMeta {
   enableMaxHeight: boolean
   maxHeight: number
   elasticHeight: boolean
+  maxHeightMobile: FlakeMaxHeightMobile
   showLabels: boolean
   showTimes: boolean
   directDelete: boolean
   disableLabelFiltering: boolean
+  noCopyTitle: boolean
 }
 
 export interface Flakepile extends WithVersion {
