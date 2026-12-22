@@ -4,6 +4,7 @@ import type { Flake, FlakeLabelColor, FlakepileAdaptiveFlow } from '@/schemes/co
 import type { FlakepileLabelsRef, FlakepileMetaRef } from '@/ui/FlakepileApp.vue'
 import LabelsBadge from '@/ui/labels/LabelsBadge.vue'
 import { processNoCopy } from '@/ui/logic/copy.ts'
+import { getMaxHeight } from '@/ui/masonry/mobile.ts'
 import { useCssIf, useCssWith } from '@/use'
 import { getScrollbarHeight } from '@/utils'
 import { ObIcon } from '@/wrappers'
@@ -225,7 +226,17 @@ const shouldScrollY = computed(() => {
   // TODO: This behavior can be refined with mobile-specific layout options.
   // I'll leave it as is for now.
   if (props.flow === 'mobile') {
-    return false
+    if (flakeType.value === 'image') {
+      return false
+    } else {
+      const maxHeight = getMaxHeight(meta.value.mobileMaxHeight, props.innerHeight)
+
+      if (maxHeight == null) {
+        return false
+      } else {
+        return heightCache.value > maxHeight + 2
+      }
+    }
   }
 
   if (meta.value.enableMaxHeight) {

@@ -91,6 +91,7 @@ watch(
     () => meta.value.enableMaxHeight,
     () => meta.value.maxHeight,
     () => meta.value.elasticHeight,
+    () => meta.value.mobileMaxHeight,
     () => meta.value.showLabels,
     () => meta.value.showTimes,
   ],

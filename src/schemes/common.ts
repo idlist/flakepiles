@@ -62,7 +62,7 @@ export function createFlakepile(): FlakepileV2 {
       enableMaxHeight: false,
       maxHeight: 400,
       elasticHeight: false,
-      maxHeightMobile: 'free',
+      mobileMaxHeight: 'free',
       showLabels: true,
       showTimes: false,
       directDelete: false,
@@ -99,4 +99,4 @@ export type {
   SortOrder,
 } from './v1'
 
-export type { FlakepileMetaV2 as FlakepileMeta, FlakepileV2 as Flakepile } from './v2'
+export type { FlakeMobileMaxHeight, FlakepileMetaV2 as FlakepileMeta, FlakepileV2 as Flakepile } from './v2'

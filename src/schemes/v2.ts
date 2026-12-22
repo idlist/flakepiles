@@ -1,6 +1,6 @@
 /*
  * Breaking change from v1:
- * - Added `maxHeightMobile` on 'FlakepileMeta', which has a default value of `free`.
+ * - Added `mobileMaxHeight` on 'FlakepileMeta', which has a default value of `free`.
  * - Rename `disableLabelFiltering` to `disableLabelFilter`.
  *
  * The change applies to v1.1.0 -> v1.1.1
@@ -9,7 +9,7 @@
 import type { WithVersion } from './common'
 import type { Flake, FlakeLabel, Flakepile, FlakepileFlow, FlakepileMenuState, SortCondition, SortOrder } from './v1'
 
-export type FlakeMaxHeightMobile = 'short' | 'medium' | 'full' | 'free'
+export type FlakeMobileMaxHeight = 'short' | 'medium' | 'full' | 'free'
 
 export interface FlakepileMetaV2 {
   menu: FlakepileMenuState
@@ -21,7 +21,7 @@ export interface FlakepileMetaV2 {
   enableMaxHeight: boolean
   maxHeight: number
   elasticHeight: boolean
-  maxHeightMobile: FlakeMaxHeightMobile
+  mobileMaxHeight: FlakeMobileMaxHeight
   showLabels: boolean
   showTimes: boolean
   directDelete: boolean
@@ -51,7 +51,7 @@ export function updateFromV1ToV2(old: Flakepile): FlakepileV2 {
       enableMaxHeight: old.meta.enableMaxHeight,
       maxHeight: old.meta.maxHeight,
       elasticHeight: old.meta.elasticHeight,
-      maxHeightMobile: 'free',
+      mobileMaxHeight: 'free',
       showLabels: old.meta.showLabels,
       showTimes: old.meta.showTimes,
       directDelete: old.meta.directDelete,

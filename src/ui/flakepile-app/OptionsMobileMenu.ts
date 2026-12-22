@@ -6,7 +6,7 @@ import { Menu } from 'obsidian'
 export function useOptionsMobileMenu(plugin: FlakepilePluginRef, meta: FlakepileMeta) {
   const bind = useFlakepileMetaBinder(plugin)
 
-  const metaMaxHeightMobile = bind(meta, 'maxHeightMobile')
+  const metaMobileMaxHeight = bind(meta, 'mobileMaxHeight')
   const metaShowLabels = bind(meta, 'showLabels')
   const metaShowTimes = bind(meta, 'showTimes')
   const metaDirectDelete = bind(meta, 'directDelete')
@@ -23,36 +23,36 @@ export function useOptionsMobileMenu(plugin: FlakepilePluginRef, meta: Flakepile
     menu.addItem((item) => {
       item.setSection('maxheight')
       item.setTitle('Short')
-      item.setChecked(metaMaxHeightMobile.value === 'short')
+      item.setChecked(metaMobileMaxHeight.value === 'short')
       item.onClick(() => {
-        metaMaxHeightMobile.value = 'short'
+        metaMobileMaxHeight.value = 'short'
       })
     })
 
     menu.addItem((item) => {
       item.setSection('maxheight')
       item.setTitle('Medium')
-      item.setChecked(metaMaxHeightMobile.value === 'medium')
+      item.setChecked(metaMobileMaxHeight.value === 'medium')
       item.onClick(() => {
-        metaMaxHeightMobile.value = 'medium'
+        metaMobileMaxHeight.value = 'medium'
       })
     })
 
     menu.addItem((item) => {
       item.setSection('maxheight')
       item.setTitle('Full screen')
-      item.setChecked(metaMaxHeightMobile.value === 'full')
+      item.setChecked(metaMobileMaxHeight.value === 'full')
       item.onClick(() => {
-        metaMaxHeightMobile.value = 'full'
+        metaMobileMaxHeight.value = 'full'
       })
     })
 
     menu.addItem((item) => {
       item.setSection('maxheight')
       item.setTitle('No restriction')
-      item.setChecked(metaMaxHeightMobile.value === 'free')
+      item.setChecked(metaMobileMaxHeight.value === 'free')
       item.onClick(() => {
-        metaMaxHeightMobile.value = 'free'
+        metaMobileMaxHeight.value = 'free'
       })
     })
 
