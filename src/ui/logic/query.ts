@@ -203,7 +203,7 @@ export function arrangeFlakes(
       labelQueries,
       labels,
       flake.labels,
-      meta.disableLabelFiltering,
+      meta.disableLabelFilter,
     )
     if (!labelsMatched) return false
 

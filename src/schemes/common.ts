@@ -1,17 +1,22 @@
 import { nanoid } from 'nanoid'
-import { type FlakepilePreV1, updateFromPreToV1 } from './pre'
-import type { Flake, FlakeLabel, Flakepile, HeightCache } from './v1'
+import { type FlakepilePreV1 } from './pre'
+import { type Flake, type FlakeLabel, type Flakepile, type HeightCache, updateFromPreToV1 } from './v1'
+import { type FlakepileV2, updateFromV1ToV2 } from './v2'
 
 export interface WithVersion {
   version: number
 }
 
-export function parseFlakepile(raw: string): Flakepile {
-  let parsed = JSON.parse(raw) as FlakepilePreV1 | Flakepile
+export function parseFlakepile(raw: string): FlakepileV2 {
+  let parsed = JSON.parse(raw) as FlakepilePreV1 | Flakepile | FlakepileV2
 
   // Data without a version comes pre-v1 version.
   if (!('version' in parsed)) {
     parsed = updateFromPreToV1(parsed)
+  }
+
+  if (parsed.version === 1) {
+    parsed = updateFromV1ToV2(parsed)
   }
 
   return parsed
@@ -43,9 +48,9 @@ export function createFlakeLabel(): FlakeLabel {
   }
 }
 
-export function createFlakepile(): Flakepile {
+export function createFlakepile(): FlakepileV2 {
   return {
-    version: 1,
+    version: 2,
     id: nanoid(16),
     meta: {
       menu: 'default',
@@ -61,7 +66,7 @@ export function createFlakepile(): Flakepile {
       showLabels: true,
       showTimes: false,
       directDelete: false,
-      disableLabelFiltering: false,
+      disableLabelFilter: false,
       noCopyTitle: false,
     },
     labels: [],
@@ -84,14 +89,14 @@ export type {
   FlakeLabelColor,
   FlakeLabelProps,
   FlakeMeta,
-  Flakepile,
   FlakepileAdaptiveFlow,
   FlakepileFlow,
   FlakepileMenuState,
-  FlakepileMeta,
   HeightCache,
   HeightCacheCollection,
   HeightRecord,
   SortCondition,
   SortOrder,
 } from './v1'
+
+export type { FlakepileMetaV2 as FlakepileMeta, FlakepileV2 as Flakepile } from './v2'
