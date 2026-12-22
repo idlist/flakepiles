@@ -136,16 +136,7 @@ const styleUnderEdit = computed<StyleValue>(() => {
   const design = getDesign()
   const rect = resolvedMasonry.value?.rects.get(id)
 
-  // If cannot find originally computed rect,
-  // this is a newly created Flake and is to be put at the top left.
-  if (!rect) {
-    return {
-      translate: point(design.pad.x, props.scroll.y + design.pad.y),
-      width: px(flakeWidth.value),
-    }
-  }
-
-  const cachedHeight = heightUnderEdit.value || rect.height
+  const cachedHeight = heightUnderEdit.value || rect?.height || 0
   let availableHeight = innerHeight.value
 
   // As on mobile the usable height changes when the keyboard rises,
@@ -156,6 +147,16 @@ const styleUnderEdit = computed<StyleValue>(() => {
   }
 
   const actualHeight = Math.min(cachedHeight, availableHeight)
+
+  // If cannot find originally computed rect,
+  // this is a newly created Flake and is to be put at the top left.
+  if (!rect) {
+    return {
+      translate: point(design.pad.x, props.scroll.y + design.pad.y),
+      width: px(flakeWidth.value),
+      height: px(actualHeight),
+    }
+  }
 
   let y: number
   const spaceBelow = innerHeight.value + props.scroll.y - rect.y
