@@ -51,7 +51,7 @@ async function callout(duration: number = 500) {
       { boxShadow: 'var(--shadow-heavy)' },
       { boxShadow: 'var(--shadow-normal)' },
     ],
-    { duration: duration, easing: 'ease-in' },
+    { duration, easing: 'ease-in' },
   ) ?? null
 }
 

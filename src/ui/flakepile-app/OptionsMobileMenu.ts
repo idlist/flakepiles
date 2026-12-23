@@ -10,6 +10,7 @@ export function useOptionsMobileMenu(plugin: FlakepilePluginRef, meta: Flakepile
   const metaShowLabels = bind(meta, 'showLabels')
   const metaShowTimes = bind(meta, 'showTimes')
   const metaDirectDelete = bind(meta, 'directDelete')
+  const metaNoCopyTitle = bind(meta, 'noCopyTitle')
 
   const open = () => {
     const menu = new Menu()
@@ -86,6 +87,15 @@ export function useOptionsMobileMenu(plugin: FlakepilePluginRef, meta: Flakepile
       item.setChecked(metaDirectDelete.value)
       item.onClick(() => {
         metaDirectDelete.value = !metaDirectDelete.value
+      })
+    })
+
+    menu.addItem((item) => {
+      item.setSection('misc')
+      item.setTitle('Copy without title')
+      item.setChecked(metaNoCopyTitle.value)
+      item.onClick(() => {
+        metaNoCopyTitle.value = !metaNoCopyTitle.value
       })
     })
 

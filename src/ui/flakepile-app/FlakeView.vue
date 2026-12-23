@@ -4,6 +4,7 @@ import type { Flake, FlakeLabelColor, FlakepileAdaptiveFlow } from '@/schemes/co
 import type { FlakepileLabelsRef, FlakepileMetaRef } from '@/ui/FlakepileApp.vue'
 import LabelsBadge from '@/ui/labels/LabelsBadge.vue'
 import { processNoCopy } from '@/ui/logic/copy.ts'
+import { detectFirstLineIndexes } from '@/ui/logic/query.ts'
 import { getMaxHeight } from '@/ui/masonry/mobile.ts'
 import { useCssIf, useCssWith } from '@/use'
 import { getScrollbarHeight } from '@/utils'
@@ -173,6 +174,16 @@ watchEffect(() => {
 
 /* Flake Actions */
 
+function processNoCopyTitle(content: string) {
+  if (!meta.value.noCopyTitle) return content
+
+  const indexes = detectFirstLineIndexes(content)
+  if (indexes == null) return content
+
+  content = content.slice(indexes.end)
+  return content
+}
+
 async function copyContent() {
   let content = props.flake.content
 
@@ -187,9 +198,11 @@ async function copyContent() {
     if (first === -1 || first >= last) content = ''
     content = raw.slice(first + 1, last)
   } else {
+    // Skip copying the title if meta `noCopyTitle` is set
+    content = processNoCopyTitle(content)
+
     // Skip copying the content surronded by
     // `<!-- nocopy --><!-- /nocopy -->`.
-
     content = processNoCopy(content)
   }
 

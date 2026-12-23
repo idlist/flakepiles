@@ -21,6 +21,7 @@ const metaElasticHeight = bind(props.meta, 'elasticHeight')
 const metaShowLabels = bind(props.meta, 'showLabels')
 const metaShowTimes = bind(props.meta, 'showTimes')
 const metaDirectDelete = bind(props.meta, 'directDelete')
+const metaNoCopyTitle = bind(props.meta, 'noCopyTitle')
 
 const ifMaxHeightDisabled = useCssIf(() => !metaEnableMaxHeight.value, '-disabled')
 </script>
@@ -91,6 +92,11 @@ const ifMaxHeightDisabled = useCssIf(() => !metaEnableMaxHeight.value, '-disable
     <label class="options-item">
       <span>Delete without confirmation</span>
       <input type="checkbox" v-model="metaDirectDelete" />
+    </label>
+
+    <label class="options-item">
+      <span>Copy without title</span>
+      <input type="checkbox" v-model="metaNoCopyTitle" />
     </label>
   </div>
 </template>

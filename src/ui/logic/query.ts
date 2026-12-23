@@ -6,7 +6,12 @@ type FlakeComparator = (a: Flake, b: Flake) => number
 
 const regexHeading = /^ {0,3}(#{1,6})(?=[ \t]|$)/
 
-function detectFirstLine(content: string): string {
+interface FirstLineIndexes {
+  begin: number
+  end: number
+}
+
+export function detectFirstLineIndexes(content: string): FirstLineIndexes | null {
   const regexBlank = /\s+/y
   const markerCommentOpen = '<!--'
   const markerCommentClose = '-->'
@@ -30,7 +35,7 @@ function detectFirstLine(content: string): string {
 
       // If no close marker, then the markdown is malformed.
       // No "first line" in this case.
-      if (indexClose === -1) return ''
+      if (indexClose === -1) return null
 
       cursor = indexClose + markerCommentClose.length
     }
@@ -41,11 +46,14 @@ function detectFirstLine(content: string): string {
 
   let indexLineEnd = content.indexOf('\n', cursor)
   if (indexLineEnd === -1) indexLineEnd = content.length
-  return content.slice(cursor, indexLineEnd)
+  return { begin: cursor, end: indexLineEnd }
 }
 
 function tryGetHeadingLevel(content: string): number | null {
-  const firstLine = detectFirstLine(content)
+  const indexes = detectFirstLineIndexes(content)
+  if (indexes == null) return null
+
+  const firstLine = content.slice(indexes.begin, indexes.end)
   return regexHeading.exec(firstLine)?.[1]?.length ?? null
 }
 
