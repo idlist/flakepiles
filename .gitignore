@@ -30,6 +30,7 @@ data.json
 # Temporary files
 .vite
 package.sc.json
+src/virtual-i18n.d.ts
 
 # AI slop
 AGENTS.md

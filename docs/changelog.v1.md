@@ -1,5 +1,9 @@
 # Changelog for version 1.0
 
+## 1.1.2
+
+- Added the option to not copy title line of a Flake. [#6](https://github.com/idlist/flakepiles/issues/6)
+
 ## 1.1.1
 
 - Fixed the issue about height constraints not working when creating a new Flake. [#7](https://github.com/idlist/flakepiles/issues/7)
