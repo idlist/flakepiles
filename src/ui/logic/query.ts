@@ -141,7 +141,7 @@ function searchForLabels(
   queries: Query[],
   labels: Map<string, FlakeLabel>,
   labelIds: string[],
-  disableLabelFiltering: boolean,
+  disableLabelFilter: boolean,
 ): boolean {
   // No queries for labels.
   if (queries.length === 0) return true
@@ -152,7 +152,7 @@ function searchForLabels(
   for (const labelId of labelIds) {
     const label = labels.get(labelId)
     if (label == null) continue
-    if (!disableLabelFiltering && label.filteredOut) return false
+    if (!disableLabelFilter && label.filteredOut) return false
 
     // If label name is matched by any of the queries,
     // then the search succeed.

@@ -16,7 +16,7 @@ const $inputNewLabel = useTemplateRef('$newInput')
 const { focused } = useFocus($inputNewLabel)
 
 const bind = useFlakepileMetaBinder(plugin)
-const disableLabelFiltering = bind(meta.value, 'disableLabelFiltering')
+const disableLabelFilter = bind(meta.value, 'disableLabelFilter')
 
 const newLabelName = ref('')
 
@@ -41,7 +41,7 @@ function tryAddLabelOnEnter(event: KeyboardEvent) {
   }
 }
 
-const ifDisableFiltering = useCssIf(disableLabelFiltering, 'fp-invert')
+const ifDisableFiltering = useCssIf(disableLabelFilter, 'fp-invert')
 const ifMore = useCssIf(more, 'fp-invert')
 </script>
 
@@ -49,9 +49,9 @@ const ifMore = useCssIf(more, 'fp-invert')
   <div class="fp-labels-item labels-title">
     <button
       :class="['fp-btn-icon', ifDisableFiltering]"
-      @click="disableLabelFiltering = !disableLabelFiltering"
+      @click="disableLabelFilter = !disableLabelFilter"
     >
-      <ObIcon :name="disableLabelFiltering ? 'funnel' : 'funnel-x'" />
+      <ObIcon :name="disableLabelFilter ? 'funnel' : 'funnel-x'" />
     </button>
     <input
       type="text"

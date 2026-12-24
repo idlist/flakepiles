@@ -2,7 +2,7 @@
 
 ## 1.1.2
 
-- Added the option to not copy title line of a Flake. [#6](https://github.com/idlist/flakepiles/issues/6)
+- Added the option not to copy title line of a Flake. [#6](https://github.com/idlist/flakepiles/issues/6)
 
 ## 1.1.1
 
