@@ -143,6 +143,17 @@ function searchForLabels(
   labelIds: string[],
   disableLabelFilter: boolean,
 ): boolean {
+  // Priority 1: label filtering settings.
+
+  for (const labelId of labelIds) {
+    const label = labels.get(labelId)
+    if (label == null) continue
+
+    if (!disableLabelFilter && label.filteredOut) return false
+  }
+
+  // Priority 2: search query.
+
   // No queries for labels.
   if (queries.length === 0) return true
 
@@ -152,7 +163,6 @@ function searchForLabels(
   for (const labelId of labelIds) {
     const label = labels.get(labelId)
     if (label == null) continue
-    if (!disableLabelFilter && label.filteredOut) return false
 
     // If label name is matched by any of the queries,
     // then the search succeed.
