@@ -1,5 +1,9 @@
 # Changelog for version 1.0
 
+## 1.1.4
+
+- The fix in 1.1.3 does not really work. Now the issue of label filtering not working should be fixed.
+
 ## 1.1.3
 
 - Fixed the regression of label filtering not working.
