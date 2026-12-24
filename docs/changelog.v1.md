@@ -1,5 +1,9 @@
 # Changelog for version 1.0
 
+## 1.1.3
+
+- Fixed the regression of label filtering not working.
+
 ## 1.1.2
 
 - Added the option not to copy title line of a Flake. [#6](https://github.com/idlist/flakepiles/issues/6)
