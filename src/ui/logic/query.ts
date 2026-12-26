@@ -108,7 +108,7 @@ type SimpleSearch = ReturnType<typeof prepareSimpleSearch>
 
 class Query {
   plains: string[] = []
-  quotes: string[] = []
+  exacts: string[] = []
   search: SimpleSearch | null = null
 
   prepare() {
@@ -119,13 +119,13 @@ class Query {
   }
   collect(node: TextQuery) {
     if (node.exact) {
-      this.quotes.push(node.value)
+      this.exacts.push(node.value)
     } else {
       this.plains.push(node.value)
     }
   }
   private hasQuote(input: string) {
-    for (const quote of this.quotes) {
+    for (const quote of this.exacts) {
       if (!input.includes(quote)) return false
     }
     return true

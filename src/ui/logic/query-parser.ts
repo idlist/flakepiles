@@ -13,7 +13,7 @@ export interface FilterQuery {
 export type QueryNode = TextQuery | FilterQuery
 
 const supportedTypes = new Set(['label'])
-const maxTargetLength = [...supportedTypes]
+const maxTargetLetters = [...supportedTypes]
   .reduce((max, name) => Math.max(max, name.length), 0)
 
 /**
@@ -137,9 +137,9 @@ export function parseQuery(input: string): QueryNode[] {
     }
     if (indexColon === -1) return
 
-    const targetLength = indexColon - cursor
-    if (targetLength === 0) return
-    if (targetLength > maxTargetLength) return
+    const targetLetters = indexColon - cursor
+    if (targetLetters === 0) return
+    if (targetLetters > maxTargetLetters) return
 
     const nextChar = input[indexColon + 1]
     if (nextChar == null) return
