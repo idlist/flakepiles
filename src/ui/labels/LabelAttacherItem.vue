@@ -20,14 +20,14 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <div class="attach-labels-item" @click="emit('update', !checked)">
+  <div class="label-attacher-item" @click="emit('update', !checked)">
     <input type="checkbox" :checked="checked">
     <LabelsBadge :name="name" :color="color" />
   </div>
 </template>
 
 <style scoped lang="scss">
-.attach-labels-item {
+.label-attacher-item {
   display: flex;
   align-items: center;
 

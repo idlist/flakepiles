@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import type { FlakepilePluginRef } from '@/custom-view'
-import AttachLabelsCore, { type AttachLabelsProps } from '@/ui/labels/AttachLabelsCore.vue'
+import LabelAttacherCore, { type LabelAttacherProps } from '@/ui/labels/LabelAttacherCore.vue'
 import { App, Modal } from 'obsidian'
 import { inject, onBeforeUnmount, shallowRef } from 'vue'
 
-defineProps<AttachLabelsProps>()
+defineProps<LabelAttacherProps>()
 const labelIds = defineModel<string[]>('labelIds', { required: true })
 
 const plugin = inject('plugin') as FlakepilePluginRef
@@ -44,6 +44,6 @@ defineExpose({
 
 <template>
   <Teleport v-if="$anchor" :to="$anchor">
-    <AttachLabelsCore :id="id" v-model:label-ids="labelIds" />
+    <LabelAttacherCore :id="id" v-model:label-ids="labelIds" />
   </Teleport>
 </template>

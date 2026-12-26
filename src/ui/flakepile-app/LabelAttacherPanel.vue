@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import AttachLabelsCore, { type AttachLabelsProps } from '@/ui/labels/AttachLabelsCore.vue'
+import LabelAttacherCore, { type LabelAttacherProps } from '@/ui/labels/LabelAttacherCore.vue'
 
-defineProps<AttachLabelsProps>()
+defineProps<LabelAttacherProps>()
 const labelIds = defineModel<string[]>('labelIds', { required: true })
 </script>
 
 <template>
   <div class="menu select-label-panel">
-    <AttachLabelsCore :id="id" v-model:label-ids="labelIds" />
+    <LabelAttacherCore :id="id" v-model:label-ids="labelIds" />
   </div>
 </template>
 

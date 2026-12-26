@@ -9,9 +9,9 @@ import { ObIcon } from '@/wrappers'
 import { autoUpdate, flip, offset, shift, size, useFloating } from '@floating-ui/vue'
 import { useFocus, useResizeObserver, useThrottleFn } from '@vueuse/core'
 import { Keymap, Platform } from 'obsidian'
-import AttachLabelsMobileModal from './AttachLabelsMobileModal.vue'
-import AttachLabelsPanel from './AttachLabelsPanel.vue'
 import FlakeFrame from './FlakeFrame.vue'
+import LabelAttacherMobileModal from './LabelAttacherMobileModal.vue'
+import LabelAttacherPanel from './LabelAttacherPanel.vue'
 
 import {
   type ComponentPublicInstance,
@@ -49,7 +49,7 @@ const { focused } = useFocus($textarea)
 const bind = useFlakeMetaBinder(plugin)
 const textWrap = bind(props.flake.meta, props.flake.id, 'textWrap')
 
-const showAttachLabels = ref(false)
+const showLabelAttacher = ref(false)
 const labelsUnderEdit = ref<string[]>([])
 
 /* Dynamic Sizing */
@@ -85,7 +85,7 @@ onMounted(() => {
       lastHeight.value = 0
       tryCancelling.value = false
       focused.value = true
-      showAttachLabels.value = false
+      showLabelAttacher.value = false
 
       await nextTick()
       updateHeight()
@@ -124,14 +124,14 @@ function finishEdit() {
   emit('finish', props.flake.id)
 }
 
-/* Flake Attach Labels Panel */
+/* Flake Label Attacher Panel */
 
-const $attachLabelsButton = useTemplateRef('$attachLabelsButton')
-const $attachLabelsPanel = useTemplateRef<ComponentPublicInstance>('$attachLabelsPanel')
+const $labelAttacherButton = useTemplateRef('$labelAttacherButton')
+const $labelAttacherPanel = useTemplateRef<ComponentPublicInstance>('$labelAttacherPanel')
 
-const { floatingStyles: attachLabelsPanelStyle } = useFloating(
-  $attachLabelsButton,
-  $attachLabelsPanel,
+const { floatingStyles: labelAttacherPanelStyle } = useFloating(
+  $labelAttacherButton,
+  $labelAttacherPanel,
   {
     middleware: [
       offset(4),
@@ -149,14 +149,14 @@ const { floatingStyles: attachLabelsPanelStyle } = useFloating(
   },
 )
 
-const $attachLabelsMobileModal = useTemplateRef('$attachLabelsMobileModal')
+const $labelAttacherMobileModal = useTemplateRef('$labelAttacherMobileModal')
 
-function toggleAttachLabels() {
+function toggleLabelAttacher() {
   if (Platform.isDesktop || Platform.isTablet) {
-    showAttachLabels.value = !showAttachLabels.value
+    showLabelAttacher.value = !showLabelAttacher.value
   }
   if (Platform.isPhone) {
-    $attachLabelsMobileModal.value?.open()
+    $labelAttacherMobileModal.value?.open()
   }
 }
 
@@ -211,7 +211,7 @@ const shouldScrollY = computed(() => {
 const ifScrollY = useCssIf(shouldScrollY, '-scrolly')
 const ifNoWrap = useCssIf(() => !textWrap.value, '-nowrap')
 const ifTextWrap = useCssIf(textWrap, 'fp-invert')
-const ifAttachingLabels = useCssIf(showAttachLabels, 'fp-invert')
+const ifLabelAttacherOpen = useCssIf(showLabelAttacher, 'fp-invert')
 </script>
 
 <template>
@@ -240,9 +240,9 @@ const ifAttachingLabels = useCssIf(showAttachLabels, 'fp-invert')
           <ObIcon name="text-wrap" />
         </button>
         <button
-          ref="$attachLabelsButton"
-          :class="['fp-btn-icon', ifAttachingLabels]"
-          @click="toggleAttachLabels"
+          ref="$labelAttacherButton"
+          :class="['fp-btn-icon', ifLabelAttacherOpen]"
+          @click="toggleLabelAttacher"
         >
           <ObIcon name="tags" />
         </button>
@@ -278,17 +278,17 @@ const ifAttachingLabels = useCssIf(showAttachLabels, 'fp-invert')
     </div>
 
     <Teleport defer :to="domFloatingArea.ref">
-      <AttachLabelsPanel
-        v-if="showAttachLabels"
-        ref="$attachLabelsPanel"
-        :style="attachLabelsPanelStyle"
+      <LabelAttacherPanel
+        v-if="showLabelAttacher"
+        ref="$labelAttacherPanel"
+        :style="labelAttacherPanelStyle"
         :id="flake.id"
         v-model:label-ids="labelsUnderEdit"
       />
     </Teleport>
 
-    <AttachLabelsMobileModal
-      ref="$attachLabelsMobileModal"
+    <LabelAttacherMobileModal
+      ref="$labelAttacherMobileModal"
       :id="flake.id"
       v-model:label-ids="labelsUnderEdit"
     />
