@@ -4,7 +4,7 @@ import type { Flake, FlakeLabelColor } from '@/schemes/common'
 import type { FlakeEditTypeRef, FlakepileLabelsRef, FlakepileMetaRef, FloatingAreaRect } from '@/ui/FlakepileApp.vue'
 import LabelsBadge from '@/ui/labels/LabelsBadge.vue'
 import { useCssIf, useFlakeMetaBinder } from '@/use'
-import { getScrollbarHeight, idFloatingArea, px } from '@/utils'
+import { domFloatingArea, getScrollbarHeight, px } from '@/utils'
 import { ObIcon } from '@/wrappers'
 import { autoUpdate, flip, offset, shift, size, useFloating } from '@floating-ui/vue'
 import { useFocus, useResizeObserver, useThrottleFn } from '@vueuse/core'
@@ -277,7 +277,7 @@ const ifAttachingLabels = useCssIf(showAttachLabels, 'fp-invert')
       </button>
     </div>
 
-    <Teleport defer :to="`#${idFloatingArea}`">
+    <Teleport defer :to="domFloatingArea.ref">
       <AttachLabelsPanel
         v-if="showAttachLabels"
         ref="$attachLabelsPanel"

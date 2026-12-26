@@ -2,7 +2,7 @@
 import type { FlakeEditType, FlakepilePluginRef } from '@/custom-view'
 import type { Flake, FlakeLabel, Flakepile, FlakepileAdaptiveFlow } from '@/schemes/common'
 import { useCssWith } from '@/use'
-import { idFloatingArea, type Point, type Rect, type Size } from '@/utils'
+import { domFloatingArea, type Point, type Rect, type Size } from '@/utils'
 import { refDebounced, useElementBounding, useElementSize, watchThrottled } from '@vueuse/core'
 import { Platform } from 'obsidian'
 import { computed, inject, nextTick, onMounted, provide, ref, useTemplateRef, watch } from 'vue'
@@ -240,7 +240,7 @@ async function newFlake() {
 
       <div class="floating-panels">
         <div
-          :id="idFloatingArea"
+          :id="domFloatingArea.id"
           class="floating-area"
           ref="$floatingArea"
         >

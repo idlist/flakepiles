@@ -4,7 +4,7 @@ import type { FlakepilePluginRef } from '@/custom-view'
 import type { FlakepileAdaptiveFlow, FlakepileMeta } from '@/schemes/common'
 import type { EnvironmentRef } from '@/ui/FlakepileApp.vue'
 import { useCssIf, useFlakepileMetaBinder } from '@/use'
-import { idFloatingArea, px } from '@/utils'
+import { domFloatingArea, px } from '@/utils'
 import { ObIcon } from '@/wrappers'
 import { autoUpdate, offset, size, useFloating } from '@floating-ui/vue'
 import { Platform } from 'obsidian'
@@ -176,7 +176,7 @@ function toggleLabels() {
     </button>
   </div>
 
-  <Teleport defer :to="`#${idFloatingArea}`">
+  <Teleport defer :to="domFloatingArea.ref">
     <OptionsPanel
       v-if="showOptions"
       ref="$optionsPanel"
