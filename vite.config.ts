@@ -1,3 +1,5 @@
+/// <reference types="vitest/config" />
+
 import virtualI18n from '@idlist/vue-virtual-i18n'
 import vue from '@vitejs/plugin-vue'
 import { builtinModules } from 'node:module'
@@ -86,6 +88,9 @@ export default defineConfig(({ mode }) => {
         cssFileName: 'styles',
       },
       minify: isProd,
+    },
+    test: {
+      include: ['src/**/*.test.ts'],
     },
     plugins: [
       vue(),
