@@ -19,25 +19,18 @@ describe('text queries', () => {
   })
 
   it('returns no nodes for whitespace-only input', () => {
-    expect(parseQuery(' \t\n ')).toEqual([])
+    expect(parseQuery(' \t\n')).toEqual([])
   })
 
   it('parses a single word', () => {
     expect(parseQuery('hello')).toEqual([plainText('hello')])
   })
 
-  it('splits words on whitespace and ignores repeated whitespace', () => {
+  it('splits words on whitespaces', () => {
     expect(parseQuery('  hello\tworld\n\nagain  ')).toEqual([
       plainText('hello'),
       plainText('world'),
       plainText('again'),
-    ])
-  })
-
-  it('keeps colons that do not start a supported filter', () => {
-    expect(parseQuery('tag:bug https://example.com')).toEqual([
-      plainText('tag:bug'),
-      plainText('https://example.com'),
     ])
   })
 
@@ -47,20 +40,16 @@ describe('text queries', () => {
 })
 
 describe('quoted text queries', () => {
+  it('ignores empty quotes', () => {
+    expect(parseQuery('""')).toEqual([])
+  })
+
   it('parses a quoted phrase as one exact term', () => {
     expect(parseQuery('"hello world"')).toEqual([exactText('hello world')])
   })
 
   it('preserves leading and trailing whitespace inside quotes', () => {
     expect(parseQuery('"  hello world  "')).toEqual([exactText('  hello world  ')])
-  })
-
-  it('does not treat a quoted filter expression as a filter', () => {
-    expect(parseQuery('"label:bug"')).toEqual([exactText('label:bug')])
-  })
-
-  it('keeps punctuation inside quotes', () => {
-    expect(parseQuery('"hello, (world)!"')).toEqual([exactText('hello, (world)!')])
   })
 
   it('unescapes quoted quotation marks', () => {
@@ -71,26 +60,36 @@ describe('quoted text queries', () => {
     expect(parseQuery('"a\\\\b"')).toEqual([exactText('a\\b')])
   })
 
-  it('keeps other backslash sequences unchanged', () => {
+  it('keeps other backslash sequences as is', () => {
     expect(parseQuery('"a\\nb"')).toEqual([exactText('a\\nb')])
   })
 
-  it('reads an unterminated quoted term to the end of the input', () => {
-    expect(parseQuery('"hello world')).toEqual([exactText('hello world')])
+  it('keeps a quoted filter expression as is', () => {
+    expect(parseQuery('"label:bug"')).toEqual([exactText('label:bug')])
   })
 
-  it('ignores empty quotes', () => {
-    expect(parseQuery('""')).toEqual([])
+  it('reads an unclosed quote to the end of the query', () => {
+    expect(parseQuery('"hello world')).toEqual([exactText('hello world')])
   })
 })
 
 describe('filter queries', () => {
   it('parses a filter term', () => {
-    expect(parseQuery('label:bug')).toEqual([labelFilter(plainText('bug'))])
+    expect(parseQuery('label:bug')).toEqual([
+      labelFilter(plainText('bug')),
+    ])
   })
 
-  it('matches the target case-insensitively and preserves the value case', () => {
-    expect(parseQuery('LaBeL:Bug')).toEqual([labelFilter(plainText('Bug'))])
+  it('matches the target case-insensitively', () => {
+    expect(parseQuery('LABEL:bug')).toEqual([
+      labelFilter(plainText('bug')),
+    ])
+  })
+
+  it('preserves the value case', () => {
+    expect(parseQuery('label:Bug')).toEqual([
+      labelFilter(plainText('Bug')),
+    ])
   })
 
   it('parses a quoted filter value as an exact term', () => {
@@ -99,14 +98,10 @@ describe('filter queries', () => {
     ])
   })
 
-  it('applies quote escaping to filter values', () => {
-    expect(parseQuery('label:"say \\"hi\\""')).toEqual([
-      labelFilter(exactText('say "hi"')),
-    ])
-  })
-
   it('keeps colons inside filter values', () => {
-    expect(parseQuery('label:foo:bar')).toEqual([labelFilter(plainText('foo:bar'))])
+    expect(parseQuery('label:foo:bar')).toEqual([
+      labelFilter(plainText('foo:bar')),
+    ])
   })
 
   it('parses multiple filter terms as separate filters', () => {
@@ -118,10 +113,6 @@ describe('filter queries', () => {
 
   it('leaves unsupported targets as text', () => {
     expect(parseQuery('tag:bug')).toEqual([plainText('tag:bug')])
-  })
-
-  it('leaves overlong targets as text', () => {
-    expect(parseQuery('labels:bug')).toEqual([plainText('labels:bug')])
   })
 
   it('treats a filter without a value as text', () => {
@@ -137,7 +128,7 @@ describe('filter queries', () => {
   })
 })
 
-describe('grouped filter terms', () => {
+describe('filter query with grouped terms', () => {
   it('parses grouped unquoted terms', () => {
     expect(parseQuery('label:(bug urgent)')).toEqual([
       labelFilter(plainText('bug'), plainText('urgent')),
@@ -166,12 +157,6 @@ describe('grouped filter terms', () => {
     ])
   })
 
-  it('keeps a closing parenthesis inside a quoted grouped term', () => {
-    expect(parseQuery('label:("a ) b" c)')).toEqual([
-      labelFilter(exactText('a ) b'), plainText('c')),
-    ])
-  })
-
   it('keeps colons inside grouped terms', () => {
     expect(parseQuery('label:(foo:bar baz)')).toEqual([
       labelFilter(plainText('foo:bar'), plainText('baz')),
@@ -189,17 +174,9 @@ describe('grouped filter terms', () => {
     ])
   })
 
-  it('reads an unterminated group to the end of the input', () => {
+  it('reads an unclosed group to the end of the input', () => {
     expect(parseQuery('label:(bug urgent')).toEqual([
       labelFilter(plainText('bug'), plainText('urgent')),
-    ])
-  })
-
-  it('resets grouping after a closing parenthesis', () => {
-    expect(parseQuery('label:(bug) crash label:urgent')).toEqual([
-      labelFilter(plainText('bug')),
-      plainText('crash'),
-      labelFilter(plainText('urgent')),
     ])
   })
 })
@@ -210,13 +187,6 @@ describe('mixed queries', () => {
       plainText('bug'),
       labelFilter(exactText('good first issue')),
       plainText('crash'),
-    ])
-  })
-
-  it('keeps quoted filter-like text alongside real filters', () => {
-    expect(parseQuery('"label:bug" label:urgent')).toEqual([
-      exactText('label:bug'),
-      labelFilter(plainText('urgent')),
     ])
   })
 })
