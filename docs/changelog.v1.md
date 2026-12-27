@@ -1,5 +1,11 @@
 # Changelog for version 1.0
 
+## 1.2.1
+
+- Include the generated types for i18n to the repository to fix the pipeline.
+
+Oops... I guess it's better for me to run the check on the dev branch before publishing.
+
 ## 1.2.0
 
 - Added i18n support.
