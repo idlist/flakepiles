@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { FlakepilePluginRef } from '@/custom-view'
+import { m } from '@/i18n'
 import type { FlakepileLabelsRef } from '@/ui/FlakepileApp.vue'
 import { useEventListener } from '@vueuse/core'
 import { inject, onUnmounted, ref, watch } from 'vue'
@@ -125,7 +126,7 @@ function isSlotActive(index: number) {
     <LabelsTitle v-model:more="more" />
 
     <div v-if="labels.length === 0" class="labels-none">
-      No Labels.
+      {{ m.noLabels() }}
     </div>
 
     <div v-else class="labels-list">

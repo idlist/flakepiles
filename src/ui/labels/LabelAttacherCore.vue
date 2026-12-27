@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { m } from '@/i18n'
 import type { FlakepileLabelsRef } from '@/ui/FlakepileApp.vue'
 import { inject } from 'vue'
 import LabelAttacherItem from './LabelAttacherItem.vue'
@@ -25,7 +26,7 @@ function updateChecked(labelId: string, checked: boolean) {
 <template>
   <div class="label-attacher-core">
     <div v-if="labels.length === 0" class="label-attacher-none">
-      No Labels.
+      {{ m.noLabels() }}
     </div>
 
     <LabelAttacherItem

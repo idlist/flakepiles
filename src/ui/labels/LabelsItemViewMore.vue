@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { m } from '@/i18n'
 import type { FlakeLabel } from '@/schemes/common'
 import type { FlakepileMetaRef } from '@/ui/FlakepileApp.vue'
 import { useCssIf } from '@/use'
@@ -63,19 +64,19 @@ const ifColorUnderEdit = useCssIf(() => props.state === 'color', 'fp-invert')
 
     <ButtonRich
       icon="square-pen"
-      label="Edit label name"
+      :label="m.labelsEditName()"
       @click="emit('edit', 'name', label.id)"
     />
     <ButtonRich
       :class="[ifColorUnderEdit]"
       icon="palette"
-      label="Edit label color"
+      :label="m.labelsEditColor()"
       @click="emit('edit', 'color', label.id)"
     />
     <ButtonRich
       class="fp-danger"
       icon="trash-2"
-      label="Delete label"
+      :label="m.labelsDelete()"
       @click="tryRequestDelete"
     />
 
@@ -87,7 +88,7 @@ const ifColorUnderEdit = useCssIf(() => props.state === 'color', 'fp-invert')
       <ButtonRich
         class="fp-warning fp-labels-item-delete"
         icon="message-circle-question-mark"
-        label="Confirm?"
+        :label="m.labelsConfirm()"
         @click="requestDelete"
       />
     </div>

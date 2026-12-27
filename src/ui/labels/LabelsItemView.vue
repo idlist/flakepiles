@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { FlakepilePluginRef } from '@/custom-view'
+import { m } from '@/i18n'
 import type { FlakeLabel } from '@/schemes/common'
 import { useCssIf, useFlakeLabelPropsBinder } from '@/use'
 import { inject } from 'vue'
@@ -18,8 +19,6 @@ const collapsed = bind(props.label, 'collapsed')
 
 const ifFilteredOut = useCssIf(filteredOut, 'fp-invert')
 const ifCollapsed = useCssIf(collapsed, 'fp-invert')
-
-const collapseText = `Collapse this label into "+N"`
 </script>
 
 <template>
@@ -27,7 +26,7 @@ const collapseText = `Collapse this label into "+N"`
     <ButtonRich
       :class="[ifFilteredOut]"
       :icon="filteredOut ? 'eye-closed' : 'eye'"
-      :label="filteredOut ? 'Unhide Flakes with this label' : 'Hide Flakes with this label'"
+      :label="filteredOut ? m.labelsUnhide() : m.labelsHide()"
       @click="filteredOut = !filteredOut"
     />
 
@@ -38,7 +37,7 @@ const collapseText = `Collapse this label into "+N"`
     <ButtonRich
       :class="[ifCollapsed]"
       :icon="collapsed ? 'list-plus' : 'circle-off'"
-      :label="collapsed ? 'List this label' : collapseText"
+      :label="collapsed ? m.labelsList() : m.labelsCollapse()"
       @click="collapsed = !collapsed"
     />
   </div>

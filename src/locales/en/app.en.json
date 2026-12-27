@@ -54,5 +54,22 @@
   "noticeCopied": "Content copied.",
   "noticeCopyFailed": "Failed to copy content. Check dev console for detail.",
   "labelsManageTitle": "Manage Labels",
-  "labelsAttachTitle": "Attach Labels"
+  "labelsAttachTitle": "Attach Labels",
+  "noLabels": "No labels.",
+  "labelsEditPlaceholder": "Edit label...",
+  "labelsEditConfirm": "OK",
+  "labelsHide": "Hide Flakes with this label",
+  "labelsUnhide": "Unhide",
+  "labelsCollapse": "Collapse this label into \"+N\"",
+  "labelsList": "List this label",
+  "labelsEditName": "Edit label name",
+  "labelsEditColor": "Edit label color",
+  "labelsDelete": "Delete label",
+  "labelsConfirm": "Confirm?",
+  "labelsShowHidden": "Show all hiding Flakes",
+  "labelsResumeHiding": "Resume hiding Flakes",
+  "labelsNewPlaceholder": "New label...",
+  "labelsAdd": "Add label",
+  "labelsBack": "Back",
+  "labelsMoreOptions": "More options"
 }

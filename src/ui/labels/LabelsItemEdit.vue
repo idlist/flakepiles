@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { FlakepilePluginRef } from '@/custom-view'
+import { m } from '@/i18n'
 import type { FlakeLabel } from '@/schemes/common'
 import { useFocus } from '@vueuse/core'
 import { inject, onMounted, ref, useTemplateRef } from 'vue'
@@ -43,14 +44,14 @@ function tryFinishEditOnEnter(event: KeyboardEvent) {
       type="text"
       v-model="nameUnderEdit"
       class="expand"
-      placeholder="Edit label..."
+      :placeholder="m.labelsEditPlaceholder()"
       ref="$editInput"
       @keypress="tryFinishEditOnEnter"
     />
 
     <ButtonRich
       icon="check"
-      label="OK"
+      :label="m.labelsEditConfirm()"
       @click="tryFinishEdit"
     />
   </div>

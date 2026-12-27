@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { FlakepilePluginRef } from '@/custom-view'
+import { m } from '@/i18n'
 import type { FlakepileMetaRef } from '@/ui/FlakepileApp.vue'
 import { useCssIf, useFlakepileMetaBinder } from '@/use'
 import { useFocus } from '@vueuse/core'
@@ -50,26 +51,26 @@ const ifMore = useCssIf(more, 'fp-invert')
     <ButtonRich
       :class="[ifDisableFiltering]"
       :icon="disableLabelFilter ? 'funnel' : 'funnel-x'"
-      :label="disableLabelFilter ? 'Resume hiding Flakes' : 'Show all hiding Flakes'"
+      :label="disableLabelFilter ? m.labelsResumeHiding() : m.labelsShowHidden()"
       @click="disableLabelFilter = !disableLabelFilter"
     />
     <input
       type="text"
       v-model="newLabelName"
       class="expand labels-new-input"
-      placeholder="New label..."
+      :placeholder="m.labelsNewPlaceholder()"
       ref="$newInput"
       @keypress="tryAddLabelOnEnter"
     />
     <ButtonRich
       icon="square-plus"
-      label="Add label"
+      :label="m.labelsAdd()"
       @click="tryAddLabel"
     />
     <ButtonRich
       :class="[ifMore]"
       :icon="more ? 'undo-2' : 'settings-2'"
-      :label="more ? 'Back' : 'More options'"
+      :label="more ? m.labelsBack() : m.labelsMoreOptions()"
       @click="more = !more"
     />
   </div>
