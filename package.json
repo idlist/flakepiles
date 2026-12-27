@@ -1,6 +1,6 @@
 {
   "name": "flakepiles",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "description": "Put small stickies / cards in a dedicated file. Manage them in masonry layout.",
   "keywords": [],
