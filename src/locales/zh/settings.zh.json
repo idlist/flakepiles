@@ -1,8 +1,8 @@
 {
   "settingsEnableCommands": "启用命令",
-  "settingsDescEnableCommands": "在命令面板中注册命令和快捷键。",
-  "settingsUseAnotherFontSize": "使用其他字体大小",
-  "settingsDescUseAnotherFontSize": "使用与 Obsidian 不同的字体大小来显示纸片。",
+  "settingsDescEnableCommands": "在命令面板中注册命令与快捷键。",
+  "settingsUseAnotherFontSize": "单独设置字体大小",
+  "settingsDescUseAnotherFontSize": "为纸片设置与 Obsidian 不同的字体大小。",
   "settingsFontSize": "字体大小",
   "settingsDescFontSize": "纸片堆中纸片的字体大小。",
   "settingsAdvanced": "高级",

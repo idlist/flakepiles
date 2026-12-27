@@ -42,7 +42,7 @@ const plugin = inject('plugin') as FlakepilePluginRef
 
     <ObSearch
       v-model="query"
-      :placeholder="m.searchPlaceholder()"
+      :placeholder="m.menuSearchPlaceholder()"
       class="fullwidth"
     />
 

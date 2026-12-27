@@ -1,5 +1,10 @@
 # Changelog for version 1.0
 
+## 1.2.2
+
+- Fixed an errored key in i18n.
+- Improved some copywriting.
+
 ## 1.2.1
 
 - Include the generated types for i18n to the repository to fix the pipeline.
