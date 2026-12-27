@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { FlakepilePluginRef } from '@/custom-view'
+import { m } from '@/i18n'
 import LabelAttacherCore, { type LabelAttacherProps } from '@/ui/labels/LabelAttacherCore.vue'
 import { App, Modal } from 'obsidian'
 import { inject, onBeforeUnmount, shallowRef } from 'vue'
@@ -17,7 +18,7 @@ class SelectLabelModal extends Modal {
   }
 
   onOpen() {
-    this.setTitle('Attach Labels')
+    this.setTitle(m.labelsAttachTitle())
     $anchor.value = this.contentEl
   }
 

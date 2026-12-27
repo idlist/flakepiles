@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { FlakepilePluginRef } from '@/custom-view'
+import { m } from '@/i18n'
 import type { FlakepileAdaptiveFlow, FlakepileMeta } from '@/schemes/common'
 import { useCssIf, useFlakepileMetaBinder } from '@/use'
 import { ObSlider } from '@/wrappers'
@@ -29,7 +30,7 @@ const ifMaxHeightDisabled = useCssIf(() => !metaEnableMaxHeight.value, '-disable
 <template>
   <div class="menu options-panel">
     <div class="options-item">
-      <span>Width</span>
+      <span>{{ m.optionsWidth() }}</span>
       <ObSlider
         v-model="metaWidth"
         :default="280"
@@ -41,19 +42,19 @@ const ifMaxHeightDisabled = useCssIf(() => !metaEnableMaxHeight.value, '-disable
     </div>
 
     <label v-if="flow === 'vertical'" class="options-item">
-      <span>Elastic width</span>
+      <span>{{ m.optionsElasticWidth() }}</span>
       <input type="checkbox" v-model="metaElasticWidth" />
     </label>
 
     <hr />
 
     <label class="options-item">
-      <span>Set maximum height</span>
+      <span>{{ m.optionsEnableMaxHeight() }}</span>
       <input type="checkbox" v-model="metaEnableMaxHeight" />
     </label>
 
     <div :class="['options-item', ifMaxHeightDisabled]">
-      <span class="label">Height</span>
+      <span class="label">{{ m.optionsMaxHeight() }}</span>
       <ObSlider
         v-model="metaMaxHeight"
         :default="400"
@@ -69,7 +70,7 @@ const ifMaxHeightDisabled = useCssIf(() => !metaEnableMaxHeight.value, '-disable
       v-if="flow === 'horizontal'"
       :class="['options-item', ifMaxHeightDisabled]"
     >
-      <span class="label">Elastic height</span>
+      <span class="label">{{ m.optionsElasticHeight() }}</span>
       <input
         type="checkbox"
         v-model="metaElasticHeight"
@@ -80,22 +81,22 @@ const ifMaxHeightDisabled = useCssIf(() => !metaEnableMaxHeight.value, '-disable
     <hr />
 
     <label class="options-item">
-      <span>Show Labels</span>
+      <span>{{ m.optionsShowLabels() }}</span>
       <input type="checkbox" v-model="metaShowLabels" />
     </label>
 
     <label class="options-item">
-      <span>Show times</span>
+      <span>{{ m.optionsShowTimes() }}</span>
       <input type="checkbox" v-model="metaShowTimes" />
     </label>
 
     <label class="options-item">
-      <span>Delete without confirmation</span>
+      <span>{{ m.optionsDirectDelete() }}</span>
       <input type="checkbox" v-model="metaDirectDelete" />
     </label>
 
     <label class="options-item">
-      <span>Copy without title</span>
+      <span>{{ m.optionsNoCopyTitle() }}</span>
       <input type="checkbox" v-model="metaNoCopyTitle" />
     </label>
   </div>

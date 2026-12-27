@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { FlakepilePluginRef, FlakeType } from '@/custom-view'
+import { m } from '@/i18n'
 import type { Flake, FlakeLabelColor, FlakepileAdaptiveFlow } from '@/schemes/common'
 import type { FlakepileLabelsRef, FlakepileMetaRef } from '@/ui/FlakepileApp.vue'
 import LabelsBadge from '@/ui/labels/LabelsBadge.vue'
@@ -202,17 +203,17 @@ async function copyContent() {
     // Skip copying the title if meta `noCopyTitle` is set
     content = processNoCopyTitle(content)
 
-    // Skip copying the content surronded by
+    // Skip copying the content surrounded by
     // `<!-- nocopy --><!-- /nocopy -->`.
     content = processNoCopy(content)
   }
 
   try {
     await navigator.clipboard.writeText(content)
-    new Notice('Content copied.', 1000)
+    new Notice(m.noticeCopied(), 1000)
   } catch (e) {
     console.warn(`Failed to copy the content of Flake ${props.flake.id}: `, e)
-    new Notice('Failed to copy content. Check dev console for detail.', 0)
+    new Notice(m.noticeCopyFailed(), 0)
   }
 }
 
@@ -305,7 +306,7 @@ const withType = useCssWith(flakeType, (val) => `flake-type-${val}`)
     <div class="flake-tooltip">
       <ButtonRich
         icon="trash-2"
-        label="Delete"
+        :label="m.flakeDelete()"
         :class="['fp-danger', ifDisableDelete]"
         @click="tryRequestDelete"
       />
@@ -314,17 +315,17 @@ const withType = useCssWith(flakeType, (val) => `flake-type-${val}`)
 
       <ButtonRich
         icon="copy"
-        :label="meta.noCopyTitle ? 'Copy content' : 'Copy'"
+        :label="meta.noCopyTitle ? m.flakeCopyContent() : m.flakeCopy()"
         @click="copyContent"
       />
       <ButtonRich
         :icon="pinned ? 'pin-off' : 'pin'"
-        :label="pinned ? 'Unpin' : 'Pin'"
+        :label="pinned ? m.flakeUnpin() : m.flakePin()"
         @click="emit('pin', flake.id, !pinned)"
       />
       <ButtonRich
         icon="pencil-line"
-        label="Edit Flake"
+        :label="m.flakeEdit()"
         @click="emit('edit', flake.id)"
       />
     </div>
@@ -337,7 +338,7 @@ const withType = useCssWith(flakeType, (val) => `flake-type-${val}`)
       <ButtonRich
         class="fp-warning flake-view-delete"
         icon="message-circle-question-mark"
-        label="Confirm?"
+        :label="m.flakeConfirm()"
         @click="requestDelete"
       />
     </div>

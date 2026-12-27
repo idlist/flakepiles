@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { FlakepilePluginRef } from '@/custom-view'
+import { m } from '@/i18n'
 import type { FlakepileMeta } from '@/schemes/common'
 import { inject } from 'vue'
 import ButtonRich from './ButtonRich.vue'
@@ -15,7 +16,7 @@ const plugin = inject('plugin') as FlakepilePluginRef
   <div class="menu-shrinked">
     <ButtonRich
       icon="chevrons-up-down"
-      label="Expand menu bar"
+      :label="m.menuExpand()"
       @click="plugin.updateFlakepileMeta('menu', 'default')"
     />
 

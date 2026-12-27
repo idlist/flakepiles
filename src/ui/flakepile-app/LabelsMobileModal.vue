@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { FlakepilePluginRef } from '@/custom-view'
+import { m } from '@/i18n'
 import LabelsCore from '@/ui/labels/LabelsCore.vue'
 import { App, Modal } from 'obsidian'
 import { inject, onBeforeUnmount, shallowRef } from 'vue'
@@ -15,7 +16,7 @@ class LabelsModal extends Modal {
   }
 
   onOpen() {
-    this.setTitle('Manage Labels')
+    this.setTitle(m.labelsManageTitle())
     $anchor.value = this.contentEl
   }
 

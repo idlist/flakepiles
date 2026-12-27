@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { IsDevRef } from '@/App.vue'
 import type { FlakepilePluginRef } from '@/custom-view'
+import { m } from '@/i18n'
 import type { FlakepileAdaptiveFlow, FlakepileMeta } from '@/schemes/common'
 import type { EnvironmentRef } from '@/ui/FlakepileApp.vue'
 import { useFlakepileMetaBinder } from '@/use'
@@ -101,26 +102,26 @@ function toggleLabels() {
     <div v-if="Platform.isDesktop && isDev">
       <ButtonRich
         icon="import"
-        label="Import..."
+        :label="m.menuImport()"
       />
     </div>
 
     <div v-if="Platform.isDesktop && isDev">
       <ButtonRich
         icon="archive-restore"
-        label="Export..."
+        :label="m.menuExport()"
       />
     </div>
 
     <div class="gap"></div>
 
     <template v-if="env.size === 'large'">
-      <label>Flow</label>
+      <label>{{ m.menuFlow() }}</label>
       <ObIcon v-if="metaFlow == 'vertical'" name="move-vertical" />
       <ObIcon v-if="metaFlow == 'horizontal'" name="move-horizontal" />
       <select v-model="metaFlow" class="dropdown">
-        <option value="vertical">Vertical</option>
-        <option value="horizontal">Horizontal</option>
+        <option value="vertical">{{ m.menuFlowVertical() }}</option>
+        <option value="horizontal">{{ m.menuFlowHorizontal() }}</option>
       </select>
     </template>
 
@@ -128,7 +129,7 @@ function toggleLabels() {
       ref="$optionsButton"
       expand="always"
       icon="scaling"
-      label="Options"
+      :label="m.menuOptions()"
       @click="toggleOptions"
     />
   </div>
@@ -138,34 +139,34 @@ function toggleLabels() {
       ref="$labelsButton"
       expand="adaptive"
       icon="tags"
-      label="Labels"
+      :label="m.menuLabels()"
       @click="toggleLabels"
     />
 
     <div class="gap"></div>
 
-    <label>Sort</label>
+    <label>{{ m.menuSort() }}</label>
     <select v-model="metaSortBy" class="dropdown">
-      <option value="createdAt">Time created</option>
-      <option value="modifiedAt">Time modified</option>
-      <option value="content">Content</option>
+      <option value="createdAt">{{ m.menuSortTimeCreated() }}</option>
+      <option value="modifiedAt">{{ m.menuSortTimeModified() }}</option>
+      <option value="content">{{ m.menuSortContent() }}</option>
     </select>
     <ButtonRich
       v-if="meta.sortOrder == 'desc'"
       icon="arrow-down-wide-narrow"
-      label="Toggle sorting order"
+      :label="m.menuToggleSortOrder()"
       @click="plugin.updateFlakepileMeta('sortOrder', 'asc')"
     />
     <ButtonRich
       v-if="meta.sortOrder == 'asc'"
       icon="arrow-up-narrow-wide"
-      label="Toggle sorting order"
+      :label="m.menuToggleSortOrder()"
       @click="plugin.updateFlakepileMeta('sortOrder', 'desc')"
     />
 
     <ButtonRich
       icon="cross"
-      label="Back"
+      :label="m.menuBack()"
       class="fp-invert"
       @click="plugin.updateFlakepileMeta('menu', 'default')"
     />

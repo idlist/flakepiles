@@ -1,4 +1,5 @@
 import type { FlakepilePluginRef } from '@/custom-view'
+import { m } from '@/i18n'
 import type { FlakepileMeta } from '@/schemes/common'
 import { useFlakepileMetaBinder } from '@/use'
 import { Menu } from 'obsidian'
@@ -18,12 +19,12 @@ export function useOptionsMobileMenu(plugin: FlakepilePluginRef, meta: Flakepile
     menu.addItem((item) => {
       item.setSection('maxheight')
       item.setIsLabel(true)
-      item.setTitle('Maximum height')
+      item.setTitle(m.optionsMobileMaxHeight())
     })
 
     menu.addItem((item) => {
       item.setSection('maxheight')
-      item.setTitle('Short')
+      item.setTitle(m.optionsMobileMaxHeightShort())
       item.setChecked(metaMobileMaxHeight.value === 'short')
       item.onClick(() => {
         metaMobileMaxHeight.value = 'short'
@@ -32,7 +33,7 @@ export function useOptionsMobileMenu(plugin: FlakepilePluginRef, meta: Flakepile
 
     menu.addItem((item) => {
       item.setSection('maxheight')
-      item.setTitle('Medium')
+      item.setTitle(m.optionsMobileMaxHeightMedium())
       item.setChecked(metaMobileMaxHeight.value === 'medium')
       item.onClick(() => {
         metaMobileMaxHeight.value = 'medium'
@@ -41,7 +42,7 @@ export function useOptionsMobileMenu(plugin: FlakepilePluginRef, meta: Flakepile
 
     menu.addItem((item) => {
       item.setSection('maxheight')
-      item.setTitle('Full screen')
+      item.setTitle(m.optionsMobileMaxHeightFull())
       item.setChecked(metaMobileMaxHeight.value === 'full')
       item.onClick(() => {
         metaMobileMaxHeight.value = 'full'
@@ -50,7 +51,7 @@ export function useOptionsMobileMenu(plugin: FlakepilePluginRef, meta: Flakepile
 
     menu.addItem((item) => {
       item.setSection('maxheight')
-      item.setTitle('No restriction')
+      item.setTitle(m.optionsMobileMaxHeightFree())
       item.setChecked(metaMobileMaxHeight.value === 'free')
       item.onClick(() => {
         metaMobileMaxHeight.value = 'free'
@@ -60,12 +61,12 @@ export function useOptionsMobileMenu(plugin: FlakepilePluginRef, meta: Flakepile
     menu.addItem((item) => {
       item.setSection('misc')
       item.setIsLabel(true)
-      item.setTitle('Miscellaneous')
+      item.setTitle(m.optionsMiscellaneous())
     })
 
     menu.addItem((item) => {
       item.setSection('misc')
-      item.setTitle('Show labels')
+      item.setTitle(m.optionsShowLabels())
       item.setChecked(metaShowLabels.value)
       item.onClick(() => {
         metaShowLabels.value = !metaShowLabels.value
@@ -74,7 +75,7 @@ export function useOptionsMobileMenu(plugin: FlakepilePluginRef, meta: Flakepile
 
     menu.addItem((item) => {
       item.setSection('misc')
-      item.setTitle('Show times')
+      item.setTitle(m.optionsShowTimes())
       item.setChecked(metaShowTimes.value)
       item.onClick(() => {
         metaShowTimes.value = !metaShowTimes.value
@@ -83,7 +84,7 @@ export function useOptionsMobileMenu(plugin: FlakepilePluginRef, meta: Flakepile
 
     menu.addItem((item) => {
       item.setSection('misc')
-      item.setTitle('Delete without confirmation')
+      item.setTitle(m.optionsDirectDelete())
       item.setChecked(metaDirectDelete.value)
       item.onClick(() => {
         metaDirectDelete.value = !metaDirectDelete.value
@@ -92,7 +93,7 @@ export function useOptionsMobileMenu(plugin: FlakepilePluginRef, meta: Flakepile
 
     menu.addItem((item) => {
       item.setSection('misc')
-      item.setTitle('Copy without title')
+      item.setTitle(m.optionsNoCopyTitle())
       item.setChecked(metaNoCopyTitle.value)
       item.onClick(() => {
         metaNoCopyTitle.value = !metaNoCopyTitle.value

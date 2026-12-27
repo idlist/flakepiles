@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { FlakepilePluginRef } from '@/custom-view'
+import { m } from '@/i18n'
 import type { FlakepileMeta } from '@/schemes/common'
 import { ObSearch } from '@/wrappers'
 import { Platform } from 'obsidian'
@@ -28,14 +29,14 @@ const plugin = inject('plugin') as FlakepilePluginRef
     <ButtonRich
       v-if="Platform.isDesktop"
       icon="chevrons-down-up"
-      label="Collapse menu bar"
+      :label="m.menuCollapse()"
       @click="plugin.updateFlakepileMeta('menu', 'shrinked')"
     />
 
     <ButtonRich
       expand="adaptive"
       icon="plus"
-      label="New Flake"
+      :label="m.menuNewFlake()"
       @click="emit('new')"
     />
 
@@ -43,7 +44,7 @@ const plugin = inject('plugin') as FlakepilePluginRef
 
     <ButtonRich
       icon="square-menu"
-      label="Show more tools"
+      :label="m.menuMoreTools()"
       @click="plugin.updateFlakepileMeta('menu', 'expanded')"
     />
   </div>

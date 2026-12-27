@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { FlakepilePluginRef } from '@/custom-view'
+import { m } from '@/i18n'
 import type { Flake, FlakeLabelColor } from '@/schemes/common'
 import type { FlakeEditTypeRef, FlakepileLabelsRef, FlakepileMetaRef, FloatingAreaRect } from '@/ui/FlakepileApp.vue'
 import LabelsBadge from '@/ui/labels/LabelsBadge.vue'
@@ -222,7 +223,7 @@ const ifLabelAttacherOpen = useCssIf(showLabelAttacher, 'fp-invert')
         ref="$textarea"
         v-model="contentUnderEdit"
         :class="['content-editor', ifNoWrap]"
-        placeholder="Note here..."
+        :placeholder="m.flakePlaceholder()"
       ></textarea>
     </div>
 
@@ -231,20 +232,20 @@ const ifLabelAttacherOpen = useCssIf(showLabelAttacher, 'fp-invert')
         <ButtonRich
           class="fp-danger"
           icon="pencil-off"
-          label="Cancel editing"
+          :label="m.flakeCancelEditing()"
           @click="tryRequestCancel"
         />
         <ButtonFlat
           :class="[ifTextWrap]"
           icon="text-wrap"
-          label="Toggle text wrapping"
+          :label="m.flakeTextWrap()"
           @click="textWrap = !textWrap"
         />
         <ButtonFlat
           ref="$labelAttacherButton"
           :class="[ifLabelAttacherOpen]"
           icon="tags"
-          label="Attach labels"
+          :label="m.flakeAttachLabels()"
           @click="toggleLabelAttacher"
         />
 
@@ -258,12 +259,12 @@ const ifLabelAttacherOpen = useCssIf(showLabelAttacher, 'fp-invert')
       <div class="flake-settings-right">
         <ButtonFlat
           icon="scan"
-          label="Select all"
+          :label="m.flakeSelectAll()"
           @click="selectAll"
         />
         <ButtonRich
           icon="check"
-          label="Finish editing"
+          :label="m.flakeFinishEditing()"
           @click="finishEdit"
         />
       </div>
@@ -277,7 +278,7 @@ const ifLabelAttacherOpen = useCssIf(showLabelAttacher, 'fp-invert')
       <ButtonRich
         class="fp-warning flake-edit-cancel"
         icon="message-circle-question-mark"
-        label="Confirm?"
+        :label="m.flakeConfirm()"
         @click="cancelEdit"
       />
     </div>
