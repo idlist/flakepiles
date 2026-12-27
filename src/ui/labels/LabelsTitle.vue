@@ -2,10 +2,10 @@
 import type { FlakepilePluginRef } from '@/custom-view'
 import type { FlakepileMetaRef } from '@/ui/FlakepileApp.vue'
 import { useCssIf, useFlakepileMetaBinder } from '@/use'
-import { ObIcon } from '@/wrappers'
 import { useFocus } from '@vueuse/core'
 import { Platform } from 'obsidian'
 import { inject, onMounted, ref, useTemplateRef } from 'vue'
+import ButtonRich from '../flakepile-app/ButtonRich.vue'
 
 const more = defineModel<boolean>('more', { required: true })
 
@@ -47,12 +47,12 @@ const ifMore = useCssIf(more, 'fp-invert')
 
 <template>
   <div class="fp-labels-item labels-title">
-    <button
-      :class="['fp-btn-icon', ifDisableFiltering]"
+    <ButtonRich
+      :class="[ifDisableFiltering]"
+      :icon="disableLabelFilter ? 'funnel' : 'funnel-x'"
+      :label="disableLabelFilter ? 'Resume hiding Flakes' : 'Show all hiding Flakes'"
       @click="disableLabelFilter = !disableLabelFilter"
-    >
-      <ObIcon :name="disableLabelFilter ? 'funnel' : 'funnel-x'" />
-    </button>
+    />
     <input
       type="text"
       v-model="newLabelName"
@@ -61,12 +61,17 @@ const ifMore = useCssIf(more, 'fp-invert')
       ref="$newInput"
       @keypress="tryAddLabelOnEnter"
     />
-    <button class="fp-btn-icon" @click="tryAddLabel">
-      <ObIcon name="square-plus" />
-    </button>
-    <button :class="['fp-btn-icon', ifMore]" @click="more = !more">
-      <ObIcon :name="more ? 'undo-2' : 'settings-2'" />
-    </button>
+    <ButtonRich
+      icon="square-plus"
+      label="Add label"
+      @click="tryAddLabel"
+    />
+    <ButtonRich
+      :class="[ifMore]"
+      :icon="more ? 'undo-2' : 'settings-2'"
+      :label="more ? 'Back' : 'More options'"
+      @click="more = !more"
+    />
   </div>
 </template>
 

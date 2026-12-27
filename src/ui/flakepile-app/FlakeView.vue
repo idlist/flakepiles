@@ -14,6 +14,7 @@ import { useResizeObserver, useThrottleFn } from '@vueuse/core'
 import dayjs from 'dayjs'
 import { Keymap, Notice } from 'obsidian'
 import { computed, inject, nextTick, onMounted, ref, shallowRef, useTemplateRef, watchEffect } from 'vue'
+import ButtonRich from './ButtonRich.vue'
 import FlakeFrame from './FlakeFrame.vue'
 
 const props = withDefaults(
@@ -302,24 +303,30 @@ const withType = useCssWith(flakeType, (val) => `flake-type-${val}`)
     </div>
 
     <div class="flake-tooltip">
-      <button
-        :class="['fp-btn-icon', 'fp-danger', ifDisableDelete]"
+      <ButtonRich
+        icon="trash-2"
+        label="Delete"
+        :class="['fp-danger', ifDisableDelete]"
         @click="tryRequestDelete"
-      >
-        <ObIcon name="trash-2" />
-      </button>
+      />
 
       <div class="gap"></div>
 
-      <button class="fp-btn-icon" @click="copyContent">
-        <ObIcon name="copy" />
-      </button>
-      <button class="fp-btn-icon" @click="emit('pin', flake.id, !pinned)">
-        <ObIcon :name="pinned ? 'pin-off' : 'pin'" />
-      </button>
-      <button class="fp-btn-icon" @click="emit('edit', flake.id)">
-        <ObIcon name="pencil-line" />
-      </button>
+      <ButtonRich
+        icon="copy"
+        :label="meta.noCopyTitle ? 'Copy content' : 'Copy'"
+        @click="copyContent"
+      />
+      <ButtonRich
+        :icon="pinned ? 'pin-off' : 'pin'"
+        :label="pinned ? 'Unpin' : 'Pin'"
+        @click="emit('pin', flake.id, !pinned)"
+      />
+      <ButtonRich
+        icon="pencil-line"
+        label="Edit Flake"
+        @click="emit('edit', flake.id)"
+      />
     </div>
 
     <div
@@ -327,12 +334,12 @@ const withType = useCssWith(flakeType, (val) => `flake-type-${val}`)
       class="flake-view-delete-fuse"
       @click="tryDeleting = false"
     >
-      <button
-        class="fp-btn-icon fp-warning flake-view-delete"
+      <ButtonRich
+        class="fp-warning flake-view-delete"
+        icon="message-circle-question-mark"
+        label="Confirm?"
         @click="requestDelete"
-      >
-        <ObIcon name="message-circle-question-mark" />
-      </button>
+      />
     </div>
   </FlakeFrame>
 </template>

@@ -5,10 +5,11 @@ import type { FlakeEditTypeRef, FlakepileLabelsRef, FlakepileMetaRef, FloatingAr
 import LabelsBadge from '@/ui/labels/LabelsBadge.vue'
 import { useCssIf, useFlakeMetaBinder } from '@/use'
 import { domFloatingArea, getScrollbarHeight, px } from '@/utils'
-import { ObIcon } from '@/wrappers'
 import { autoUpdate, flip, offset, shift, size, useFloating } from '@floating-ui/vue'
 import { useFocus, useResizeObserver, useThrottleFn } from '@vueuse/core'
 import { Keymap, Platform } from 'obsidian'
+import ButtonFlat from './ButtonFlat.vue'
+import ButtonRich from './ButtonRich.vue'
 import FlakeFrame from './FlakeFrame.vue'
 import LabelAttacherMobileModal from './LabelAttacherMobileModal.vue'
 import LabelAttacherPanel from './LabelAttacherPanel.vue'
@@ -227,25 +228,25 @@ const ifLabelAttacherOpen = useCssIf(showLabelAttacher, 'fp-invert')
 
     <div ref="$settings" class="flake-settings">
       <div class="flake-settings-left">
-        <button
-          class="fp-btn-icon fp-danger"
+        <ButtonRich
+          class="fp-danger"
+          icon="pencil-off"
+          label="Cancel editing"
           @click="tryRequestCancel"
-        >
-          <ObIcon name="pencil-off" />
-        </button>
-        <button
-          :class="['fp-btn-icon', ifTextWrap]"
+        />
+        <ButtonFlat
+          :class="[ifTextWrap]"
+          icon="text-wrap"
+          label="Toggle text wrapping"
           @click="textWrap = !textWrap"
-        >
-          <ObIcon name="text-wrap" />
-        </button>
-        <button
+        />
+        <ButtonFlat
           ref="$labelAttacherButton"
-          :class="['fp-btn-icon', ifLabelAttacherOpen]"
+          :class="[ifLabelAttacherOpen]"
+          icon="tags"
+          label="Attach labels"
           @click="toggleLabelAttacher"
-        >
-          <ObIcon name="tags" />
-        </button>
+        />
 
         <LabelsBadge
           v-if="showLabelCount"
@@ -255,12 +256,16 @@ const ifLabelAttacherOpen = useCssIf(showLabelAttacher, 'fp-invert')
       </div>
 
       <div class="flake-settings-right">
-        <button class="fp-btn-icon" @click="selectAll">
-          <ObIcon name="scan" />
-        </button>
-        <button class="fp-btn-icon" @click="finishEdit">
-          <ObIcon name="check" />
-        </button>
+        <ButtonFlat
+          icon="scan"
+          label="Select all"
+          @click="selectAll"
+        />
+        <ButtonRich
+          icon="check"
+          label="Finish editing"
+          @click="finishEdit"
+        />
       </div>
     </div>
 
@@ -269,12 +274,12 @@ const ifLabelAttacherOpen = useCssIf(showLabelAttacher, 'fp-invert')
       class="flake-edit-cancel-fuse"
       @click="tryCancelling = false"
     >
-      <button
-        class="fp-btn-icon fp-warning flake-edit-cancel"
+      <ButtonRich
+        class="fp-warning flake-edit-cancel"
+        icon="message-circle-question-mark"
+        label="Confirm?"
         @click="cancelEdit"
-      >
-        <ObIcon name="message-circle-question-mark" />
-      </button>
+      />
     </div>
 
     <Teleport defer :to="domFloatingArea.ref">

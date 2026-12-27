@@ -5,6 +5,7 @@ import { useCssIf } from '@/use'
 import { ObIcon } from '@/wrappers'
 import { Keymap } from 'obsidian'
 import { inject, ref } from 'vue'
+import ButtonRich from '../flakepile-app/ButtonRich.vue'
 import LabelsBadge from './LabelsBadge.vue'
 import type { LabelEditType } from './LabelsCore.vue'
 
@@ -60,36 +61,35 @@ const ifColorUnderEdit = useCssIf(() => props.state === 'color', 'fp-invert')
 
     <div class="gap"></div>
 
-    <button
-      class="fp-btn-icon"
+    <ButtonRich
+      icon="square-pen"
+      label="Edit label name"
       @click="emit('edit', 'name', label.id)"
-    >
-      <ObIcon name="square-pen" />
-    </button>
-    <button
-      :class="['fp-btn-icon', ifColorUnderEdit]"
+    />
+    <ButtonRich
+      :class="[ifColorUnderEdit]"
+      icon="palette"
+      label="Edit label color"
       @click="emit('edit', 'color', label.id)"
-    >
-      <ObIcon name="palette" />
-    </button>
-    <button
-      class="fp-btn-icon fp-danger"
+    />
+    <ButtonRich
+      class="fp-danger"
+      icon="trash-2"
+      label="Delete label"
       @click="tryRequestDelete"
-    >
-      <ObIcon name="trash-2" />
-    </button>
+    />
 
     <div
       v-if="tryDeleting"
       class="fp-labels-item-delete-fuse"
       @click="tryDeleting = false"
     >
-      <button
-        class="fp-btn-icon fp-warning fp-labels-item-delete"
+      <ButtonRich
+        class="fp-warning fp-labels-item-delete"
+        icon="message-circle-question-mark"
+        label="Confirm?"
         @click="requestDelete"
-      >
-        <ObIcon name="message-circle-question-mark" />
-      </button>
+      />
     </div>
   </div>
 </template>

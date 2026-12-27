@@ -40,3 +40,38 @@ const tooltipText = computed(() => isExpand.value ? undefined : props.label)
     <span class="label">{{ label }}</span>
   </button>
 </template>
+
+<style scoped lang="scss">
+.fp-btn-rich {
+  display: flex;
+  align-items: center;
+  column-gap: var(--size-4-1);
+  min-width: var(--input-height);
+
+  padding-left: var(--size-4-1);
+  padding-right: var(--size-4-1);
+
+  flex-shrink: 0;
+
+  > .label {
+    display: none;
+  }
+
+  &.-expand {
+    padding-left: var(--size-4-2);
+    padding-right: var(--size-4-3);
+  }
+
+  &.-expand > .label {
+    display: block;
+  }
+}
+</style>
+
+<style lang="scss">
+// Dirty CSS selector to heighten specificity.
+.is-tablet button.fp-btn-rich {
+  padding-left: var(--size-4-3);
+  padding-right: var(--size-4-3);
+}
+</style>
