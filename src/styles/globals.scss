@@ -28,6 +28,11 @@
   background-color: var(--color-accent);
 }
 
+.clickable-icon.fp-invert:hover {
+  color: var(--color-base-00);
+  background-color: color-mix(in oklch, var(--color-accent) 80%, white);
+}
+
 /* Reusable components */
 
 .fp-filename {
@@ -36,13 +41,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
   user-select: text;
-}
-
-.fp-btn-icon {
-  padding: var(--size-4-1);
-  width: var(--input-height);
-
-  flex-shrink: 0;
 }
 
 .fp-labels-item {

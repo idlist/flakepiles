@@ -54,7 +54,7 @@ const ifColorUnderEdit = useCssIf(() => props.state === 'color', 'fp-invert')
 
 <template>
   <div :class="['fp-labels-item', ifDragging]">
-    <div class="fp-btn-icon fp-grabber" @pointerdown="startReorder">
+    <div class="fp-grabber" @pointerdown="startReorder">
       <ObIcon name="grip-vertical" />
     </div>
     <LabelsBadge :name="label.name" :color="label.color" />
@@ -99,6 +99,10 @@ const ifColorUnderEdit = useCssIf(() => props.state === 'color', 'fp-invert')
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+
+  padding: var(--size-4-1);
+  width: var(--input-height);
 
   border: var(--border-width) solid transparent;
   touch-action: none;

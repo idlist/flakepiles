@@ -111,12 +111,13 @@
   }
 
   pre .copy-code-button {
-    @extend .fp-btn-icon;
-
     position: absolute;
     top: var(--size-4-2);
     right: var(--size-4-2);
     display: none;
+
+    padding: var(--size-4-1);
+    width: var(--input-height);
   }
 
   pre:hover .copy-code-button {

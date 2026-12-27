@@ -21,5 +21,10 @@ defineProps<{
 <style scoped lang="scss">
 .fp-btn-flat {
   padding: var(--size-4-1);
+
+  .is-phone &,
+  .is-tablet & {
+    padding: var(--size-4-2);
+  }
 }
 </style>

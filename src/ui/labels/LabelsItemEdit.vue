@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { FlakepilePluginRef } from '@/custom-view'
 import type { FlakeLabel } from '@/schemes/common'
-import { ObIcon } from '@/wrappers'
 import { useFocus } from '@vueuse/core'
 import { inject, onMounted, ref, useTemplateRef } from 'vue'
+import ButtonRich from '../flakepile-app/ButtonRich.vue'
 
 const props = defineProps<{
   label: FlakeLabel
@@ -48,9 +48,11 @@ function tryFinishEditOnEnter(event: KeyboardEvent) {
       @keypress="tryFinishEditOnEnter"
     />
 
-    <button class="fp-btn-icon" @click="tryFinishEdit">
-      <ObIcon name="check" />
-    </button>
+    <ButtonRich
+      icon="check"
+      label="OK"
+      @click="tryFinishEdit"
+    />
   </div>
 </template>
 
