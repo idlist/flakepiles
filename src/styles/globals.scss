@@ -11,30 +11,39 @@
 .fp-warning, button.fp-warning {
   color: var(--color-base-00);
   background-color: var(--text-warning);
+
+  &:hover {
+    color: var(--color-base-00);
+    background-color: color-mix(in oklch, var(--text-warning) 80%, transparent);
+  }
 }
 
 .fp-danger, button.fp-danger {
   color: var(--color-base-00);
   background-color: var(--text-error);
 
+  &:hover {
+    color: var(--color-base-00);
+    background-color: color-mix(in oklch, var(--text-error) 80%, transparent);
+  }
+
   &.-disabled {
     color: var(--color-base-00);
-    background-color: color-mix(in oklch, var(--text-error) 50%, white);
+    background-color: color-mix(in oklch, var(--text-error) 50%, transparent);
   }
 }
 
 .fp-invert, button.fp-invert {
   color: var(--color-base-00);
   background-color: var(--color-accent);
-}
 
-.clickable-icon.fp-invert:hover {
-  color: var(--color-base-00);
-  background-color: color-mix(in oklch, var(--color-accent) 80%, white);
+  &:hover {
+    color: var(--color-base-00);
+    background-color: color-mix(in oklch, var(--color-accent) 80%, transparent);
+  }
 }
 
 /* Reusable components */
-
 .fp-filename {
   width: 100%;
   white-space: nowrap;

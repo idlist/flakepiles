@@ -46,12 +46,12 @@ const tooltipText = computed(() => isExpand.value ? undefined : props.label)
   display: flex;
   align-items: center;
   column-gap: var(--size-4-1);
-  min-width: var(--input-height);
+  flex-shrink: 0;
+  cursor: pointer;
 
+  min-width: var(--input-height);
   padding-left: var(--size-4-1);
   padding-right: var(--size-4-1);
-
-  flex-shrink: 0;
 
   > .label {
     display: none;

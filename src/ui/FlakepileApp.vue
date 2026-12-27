@@ -2,7 +2,7 @@
 import type { FlakeEditType, FlakepilePluginRef } from '@/custom-view'
 import type { Flake, FlakeLabel, Flakepile, FlakepileAdaptiveFlow } from '@/schemes/common'
 import { useCssWith } from '@/use'
-import { domFloatingArea, domTooltipsArea, type Point, type Rect, type Size } from '@/utils'
+import { domFloatingArea, type Point, type Rect, type Size } from '@/utils'
 import { refDebounced, useElementBounding, useElementSize, watchThrottled } from '@vueuse/core'
 import { Platform } from 'obsidian'
 import { computed, inject, nextTick, onMounted, provide, ref, useTemplateRef, watch } from 'vue'
@@ -65,7 +65,7 @@ export type EnvironmentRef = typeof env
 
 const flowAdaptive = computed<FlakepileAdaptiveFlow>(() => {
   if (env.value.size === 'small') return 'mobile'
-  if (Platform.isMobile) return 'mobile'
+  if (Platform.isPhone) return 'mobile'
   return meta.value.flow
 })
 const withFlow = useCssWith(flowAdaptive, (val) => `-${val}`)
@@ -243,15 +243,6 @@ async function newFlake() {
           :id="domFloatingArea.id"
           class="area"
           ref="$floatingArea"
-        >
-        </div>
-      </div>
-
-      <div class="tooltips-area">
-        <div
-          :id="domTooltipsArea.id"
-          class="area"
-          ref="$tooltipsArea"
         >
         </div>
       </div>
