@@ -1,5 +1,10 @@
 # Changelog for version 1.0
 
+## 1.2.0
+
+- Added i18n support.
+- Supported English and Simplified Chinese.
+
 ## 1.1.5
 
 - Added tooltips to most of the buttons.
