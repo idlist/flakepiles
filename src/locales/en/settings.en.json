@@ -1,0 +1,14 @@
+{
+  "settingsEnableCommands": "Enable commands",
+  "settingsDescEnableCommands": "Enable command pallete actions and shortcuts.",
+  "settingsUseAnotherFontSize": "Use another font size",
+  "settingsDescUseAnotherFontSize": "Use a font size differ from Obsidian to display Flakes.",
+  "settingsFontSize": "Font size",
+  "settingsDescFontSize": "The font size for the Flakes in your Flakepiles.",
+  "settingsAdvanced": "Advanced",
+  "settingsClearUnusedCache": "Clear unused cache",
+  "settingsDescClearUnusedCache": "Check if there is cache for Flakepiles that no longer exist.",
+  "settingsClearAllCache": "Clear all cache",
+  "settingsDescClearAllCache": "Flakepiles may take longer to load after this action.",
+  "settingsClear": "Clear"
+}

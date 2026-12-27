@@ -1,0 +1,14 @@
+{
+  "settingsEnableCommands": "启用命令",
+  "settingsDescEnableCommands": "在命令面板中注册命令和快捷键。",
+  "settingsUseAnotherFontSize": "使用其他字体大小",
+  "settingsDescUseAnotherFontSize": "使用与 Obsidian 不同的字体大小来显示纸片。",
+  "settingsFontSize": "字体大小",
+  "settingsDescFontSize": "纸片堆中纸片的字体大小。",
+  "settingsAdvanced": "高级",
+  "settingsClearUnusedCache": "清理未使用的缓存",
+  "settingsDescClearUnusedCache": "清理已删除的纸片堆的缓存。",
+  "settingsClearAllCache": "清理所有缓存",
+  "settingsDescClearAllCache": "执行此操作后，纸片堆可能需要更长时间加载。",
+  "settingsClear": "清理"
+}

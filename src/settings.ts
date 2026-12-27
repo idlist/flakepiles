@@ -1,4 +1,5 @@
 import { App, PluginSettingTab, Setting, type SettingDefinitionItem } from 'obsidian'
+import { m } from './i18n'
 import type FlakepilesPlugin from './main'
 
 export interface FlakepilePluginSettings {
@@ -26,24 +27,24 @@ export class FlakepileSettingTab extends PluginSettingTab {
   getSettingDefinitions(): SettingDefinitionItem[] {
     return [
       {
-        name: 'Enable commands',
-        desc: 'Enable command pallete actions and shortcuts.',
+        name: m.settingsEnableCommands(),
+        desc: m.settingsDescEnableCommands(),
         control: {
           type: 'toggle',
           key: 'enableCommands',
         },
       },
       {
-        name: 'Use another font size',
-        desc: 'Use a different font size from Obsidian to display Flakes.',
+        name: m.settingsUseAnotherFontSize(),
+        desc: m.settingsDescUseAnotherFontSize(),
         control: {
           type: 'toggle',
           key: 'useFontSize',
         },
       },
       {
-        name: 'Font size',
-        desc: 'The font size for the Flakes in your Flakepiles.',
+        name: m.settingsFontSize(),
+        desc: m.settingsDescFontSize(),
         control: {
           type: 'slider',
           key: 'fontSize',
@@ -56,15 +57,15 @@ export class FlakepileSettingTab extends PluginSettingTab {
       },
       {
         type: 'group',
-        heading: 'Advanced',
+        heading: m.settingsAdvanced(),
         items: [
           {
-            name: 'Clear unused cache',
-            desc: 'Check if there is cache for Flakepiles that no longer exist.',
+            name: m.settingsClearUnusedCache(),
+            desc: m.settingsDescClearUnusedCache(),
             render: (settings: Setting) => {
               settings.addButton((button) => {
                 button
-                  .setButtonText('Clear')
+                  .setButtonText(m.settingsClear())
                   .onClick(() => {
                     void this.plugin.clearUnusedCache()
                   })
@@ -72,12 +73,12 @@ export class FlakepileSettingTab extends PluginSettingTab {
             },
           },
           {
-            name: 'Clear all cache',
-            desc: 'Flakepiles may take longer to load after this action.',
+            name: m.settingsClearAllCache(),
+            desc: m.settingsDescClearAllCache(),
             render: (settings: Setting) => {
               settings.addButton((button) => {
                 button
-                  .setButtonText('Clear')
+                  .setButtonText(m.settingsClear())
                   .onClick(() => {
                     void this.plugin.clearAllCache()
                   })
