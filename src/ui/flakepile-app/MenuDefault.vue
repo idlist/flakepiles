@@ -1,12 +1,10 @@
 <script setup lang="ts">
 import type { FlakepilePluginRef } from '@/custom-view'
 import type { FlakepileMeta } from '@/schemes/common'
-import type { EnvironmentRef } from '@/ui/FlakepileApp.vue'
-import { useCssIf } from '@/use'
-import { ObIcon, ObSearch } from '@/wrappers'
+import { ObSearch } from '@/wrappers'
 import { Platform } from 'obsidian'
 import { inject } from 'vue'
-import MenuButton from './MenuButton.vue'
+import ButtonRich from './ButtonRich.vue'
 
 defineProps<{
   meta: FlakepileMeta
@@ -19,8 +17,6 @@ const emit = defineEmits<{
 }>()
 
 const plugin = inject('plugin') as FlakepilePluginRef
-const env = inject('env') as EnvironmentRef
-const ifIconOnly = useCssIf(() => env.value.size === 'small', '-icononly')
 </script>
 
 <template>
@@ -29,16 +25,15 @@ const ifIconOnly = useCssIf(() => env.value.size === 'small', '-icononly')
   </h1>
 
   <div class="menu-default">
-    <button
+    <ButtonRich
       v-if="Platform.isDesktop"
-      class="fp-btn-icon"
+      icon="chevrons-down-up"
+      label="Collapse menu bar"
       @click="plugin.updateFlakepileMeta('menu', 'shrinked')"
-    >
-      <ObIcon name="chevrons-down-up" />
-    </button>
+    />
 
-    <MenuButton
-      :class="['fp-btn-icon-label', ifIconOnly]"
+    <ButtonRich
+      expand="adaptive"
       icon="plus"
       label="New Flake"
       @click="emit('new')"
@@ -46,12 +41,11 @@ const ifIconOnly = useCssIf(() => env.value.size === 'small', '-icononly')
 
     <ObSearch v-model="query" class="fullwidth" />
 
-    <button
-      class="fp-btn-icon"
+    <ButtonRich
+      icon="square-menu"
+      label="Show more tools"
       @click="plugin.updateFlakepileMeta('menu', 'expanded')"
-    >
-      <ObIcon name="square-menu" />
-    </button>
+    />
   </div>
 </template>
 

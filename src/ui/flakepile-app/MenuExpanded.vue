@@ -3,15 +3,15 @@ import type { IsDevRef } from '@/App.vue'
 import type { FlakepilePluginRef } from '@/custom-view'
 import type { FlakepileAdaptiveFlow, FlakepileMeta } from '@/schemes/common'
 import type { EnvironmentRef } from '@/ui/FlakepileApp.vue'
-import { useCssIf, useFlakepileMetaBinder } from '@/use'
+import { useFlakepileMetaBinder } from '@/use'
 import { domFloatingArea, px } from '@/utils'
 import { ObIcon } from '@/wrappers'
 import { autoUpdate, offset, size, useFloating } from '@floating-ui/vue'
 import { Platform } from 'obsidian'
 import { inject, useTemplateRef } from 'vue'
+import ButtonRich from './ButtonRich.vue'
 import LabelsMobileModal from './LabelsMobileModal.vue'
 import LabelsPanel from './LabelsPanel.vue'
-import MenuButton from './MenuButton.vue'
 import { useOptionsMobileMenu } from './OptionsMobileMenu'
 import OptionsPanel from './OptionsPanel.vue'
 
@@ -26,7 +26,6 @@ const showLabels = defineModel<boolean>('showLabels', { required: true })
 const env = inject('env') as EnvironmentRef
 const plugin = inject('plugin') as FlakepilePluginRef
 const isDev = inject('isDev') as IsDevRef
-const ifIconOnly = useCssIf(() => env.value.size === 'small', '-icononly')
 
 const bind = useFlakepileMetaBinder(plugin)
 const metaSortBy = bind(props.meta, 'sortBy')
@@ -100,16 +99,14 @@ function toggleLabels() {
 
   <div class="menu-expand">
     <div v-if="Platform.isDesktop && isDev">
-      <MenuButton
-        :class="['fp-btn-icon-label', ifIconOnly]"
+      <ButtonRich
         icon="import"
         label="Import..."
       />
     </div>
 
     <div v-if="Platform.isDesktop && isDev">
-      <MenuButton
-        :class="['fp-btn-icon-label', ifIconOnly]"
+      <ButtonRich
         icon="archive-restore"
         label="Export..."
       />
@@ -127,9 +124,9 @@ function toggleLabels() {
       </select>
     </template>
 
-    <MenuButton
+    <ButtonRich
       ref="$optionsButton"
-      class="fp-btn-icon-label"
+      expand="always"
       icon="scaling"
       label="Options"
       @click="toggleOptions"
@@ -137,9 +134,9 @@ function toggleLabels() {
   </div>
 
   <div class="menu-expand menu-expand-row">
-    <MenuButton
+    <ButtonRich
       ref="$labelsButton"
-      :class="['fp-btn-icon-label', ifIconOnly]"
+      expand="adaptive"
       icon="tags"
       label="Labels"
       @click="toggleLabels"
@@ -153,27 +150,25 @@ function toggleLabels() {
       <option value="modifiedAt">Time modified</option>
       <option value="content">Content</option>
     </select>
-    <button
+    <ButtonRich
       v-if="meta.sortOrder == 'desc'"
-      class="fp-btn-icon"
+      icon="arrow-down-wide-narrow"
+      label="Toggle sorting order"
       @click="plugin.updateFlakepileMeta('sortOrder', 'asc')"
-    >
-      <ObIcon name="arrow-down-wide-narrow" />
-    </button>
-    <button
+    />
+    <ButtonRich
       v-if="meta.sortOrder == 'asc'"
-      class="fp-btn-icon"
+      icon="arrow-up-narrow-wide"
+      label="Toggle sorting order"
       @click="plugin.updateFlakepileMeta('sortOrder', 'desc')"
-    >
-      <ObIcon name="arrow-up-narrow-wide" />
-    </button>
+    />
 
-    <button
-      class="fp-btn-icon fp-invert"
+    <ButtonRich
+      icon="cross"
+      label="Back"
+      class="fp-invert"
       @click="plugin.updateFlakepileMeta('menu', 'default')"
-    >
-      <ObIcon name="cross" />
-    </button>
+    />
   </div>
 
   <Teleport defer :to="domFloatingArea.ref">

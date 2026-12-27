@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { FlakepilePluginRef } from '@/custom-view'
 import type { FlakepileMeta } from '@/schemes/common'
-import { ObIcon } from '@/wrappers'
 import { inject } from 'vue'
+import ButtonRich from './ButtonRich.vue'
 
 defineProps<{
   meta: FlakepileMeta
@@ -13,12 +13,11 @@ const plugin = inject('plugin') as FlakepilePluginRef
 
 <template>
   <div class="menu-shrinked">
-    <button
-      class="fp-btn-icon"
+    <ButtonRich
+      icon="chevrons-up-down"
+      label="Expand menu bar"
       @click="plugin.updateFlakepileMeta('menu', 'default')"
-    >
-      <ObIcon name="chevrons-up-down" />
-    </button>
+    />
 
     <h6 class="fp-filename filename">
       {{ plugin.meta.filename }}

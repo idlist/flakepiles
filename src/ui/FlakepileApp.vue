@@ -2,7 +2,7 @@
 import type { FlakeEditType, FlakepilePluginRef } from '@/custom-view'
 import type { Flake, FlakeLabel, Flakepile, FlakepileAdaptiveFlow } from '@/schemes/common'
 import { useCssWith } from '@/use'
-import { domFloatingArea, type Point, type Rect, type Size } from '@/utils'
+import { domFloatingArea, domTooltipsArea, type Point, type Rect, type Size } from '@/utils'
 import { refDebounced, useElementBounding, useElementSize, watchThrottled } from '@vueuse/core'
 import { Platform } from 'obsidian'
 import { computed, inject, nextTick, onMounted, provide, ref, useTemplateRef, watch } from 'vue'
@@ -238,11 +238,20 @@ async function newFlake() {
         </div>
       </div>
 
-      <div class="floating-panels">
+      <div class="floating-area">
         <div
           :id="domFloatingArea.id"
-          class="floating-area"
+          class="area"
           ref="$floatingArea"
+        >
+        </div>
+      </div>
+
+      <div class="tooltips-area">
+        <div
+          :id="domTooltipsArea.id"
+          class="area"
+          ref="$tooltipsArea"
         >
         </div>
       </div>
@@ -329,17 +338,31 @@ async function newFlake() {
   font-style: italic;
 }
 
-.floating-panels {
+.floating-area {
   position: absolute;
   inset: 0;
 
-  z-index: 64;
+  z-index: 48;
   pointer-events: none;
+
+  > .area {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
 }
 
-.floating-area {
-  position: relative;
-  width: 100%;
-  height: 100%;
+.tooltips-area {
+  position: absolute;
+  inset: 0;
+
+  z-index: 49;
+  pointer-events: none;
+
+  > .area {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
 }
 </style>

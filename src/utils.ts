@@ -36,4 +36,4 @@ function defineDomId(id: string): DomId {
 
 export const domFloatingArea = defineDomId('fp-floating-area')
 
-export const domTooltip = defineDomId('fp-tooltip')
+export const domTooltipsArea = defineDomId('fp-tooltip-area')
