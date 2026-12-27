@@ -10,6 +10,7 @@
   "menuNewFlake": "New Flake",
   "menuMoreTools": "More tools & options",
   "menuExpand": "Expand menu",
+  "menuSearchPlaceholder": "Search...",
   "menuImport": "Import...",
   "menuExport": "Export...",
   "menuFlow": "Flow",

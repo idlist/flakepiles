@@ -1,20 +1,24 @@
 <script setup lang="ts">
-import { m } from '@/i18n'
 import { SearchComponent } from 'obsidian'
 import { onMounted, useTemplateRef, watch } from 'vue'
 
 const model = defineModel<string>({ required: true })
 
-const props = defineProps<{
-  placeholder?: string
-}>()
+const props = withDefaults(
+  defineProps<{
+    placeholder?: string
+  }>(),
+  {
+    placeholder: '',
+  },
+)
 
 const $anchor = useTemplateRef('$anchor')
 let search: SearchComponent | null = null
 
 onMounted(() => {
-search = new SearchComponent($anchor.value!)
-    .setPlaceholder(props.placeholder ?? m.searchPlaceholder())
+  search = new SearchComponent($anchor.value!)
+    .setPlaceholder(props.placeholder)
     .setValue(model.value)
     .onChange((value: string) => {
       model.value = value

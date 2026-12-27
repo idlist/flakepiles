@@ -40,7 +40,11 @@ const plugin = inject('plugin') as FlakepilePluginRef
       @click="emit('new')"
     />
 
-    <ObSearch v-model="query" class="fullwidth" />
+    <ObSearch
+      v-model="query"
+      :placeholder="m.searchPlaceholder()"
+      class="fullwidth"
+    />
 
     <ButtonRich
       icon="square-menu"
