@@ -1,18 +1,27 @@
 <script setup lang="ts">
 import type { FlakepilePluginRef } from '@/custom-view'
+import { m } from '@/i18n'
 import ObIcon from '@/wrappers/ObIcon.vue'
-import { inject } from 'vue'
+import { computed, inject } from 'vue'
 
 const plugin = inject('plugin') as FlakepilePluginRef
+const oopsFile = computed(() =>
+  m.flakepileOopsFile({
+    name: `<b>${plugin.meta.filename}</b>`,
+  })
+)
 </script>
 
 <template>
   <div class="flakepile-invalid">
     <div class="content">
       <div class="invalid-message">
-        <p class="title"><ObIcon name="triangle-alert" /><span>Oops...</span></p>
-        <p><b>{{ plugin.meta.filename }}</b> cannot be loaded.</p>
-        <p>Please fix the error in the source file (as JSON) with an external editor.</p>
+        <p class="title">
+          <ObIcon name="triangle-alert" />
+          <span>{{ m.flakepileOops() }}</span>
+        </p>
+        <p v-html="oopsFile"></p>
+        <p>{{ m.flakepileOopsMessage() }}</p>
       </div>
 
       <pre class="loading-error">{{ plugin.meta.loadingError }}</pre>

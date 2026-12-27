@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { FlakeEditType, FlakepilePluginRef } from '@/custom-view'
+import { m } from '@/i18n.ts'
 import type { Flake, FlakeLabel, Flakepile, FlakepileAdaptiveFlow } from '@/schemes/common'
 import { useCssWith } from '@/use'
 import { domFloatingArea, type Point, type Rect, type Size } from '@/utils'
@@ -207,7 +208,7 @@ async function newFlake() {
             v-if="loadingState === 'swapping'"
             class="layout-swapping"
           >
-            Loading Flakes...
+            {{ m.flakepileSwapping() }}
           </div>
 
           <template v-if="loadingState === 'success'">
@@ -215,14 +216,14 @@ async function newFlake() {
               v-if="!hasFlake"
               class="layout-none"
             >
-              No Flakes.
+              {{ m.noFlakes() }}
             </div>
 
             <div
               v-else-if="!hasFlakeToDisplay"
               class="layout-none"
             >
-              No Flakes under current filters.
+              {{ m.noFlakesUnderFilter() }}
             </div>
 
             <LayoutMasonry

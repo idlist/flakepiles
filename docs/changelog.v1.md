@@ -2,7 +2,7 @@
 
 ## 1.1.5
 
-- Add tooltips to most of the buttons.
+- Added tooltips to most of the buttons.
 
 ## 1.1.4
 

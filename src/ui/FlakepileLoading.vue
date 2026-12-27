@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { FlakepilePluginRef } from '@/custom-view'
+import { m } from '@/i18n'
 import { inject } from 'vue'
 
 const plugin = inject('plugin') as FlakepilePluginRef
@@ -7,7 +8,7 @@ const plugin = inject('plugin') as FlakepilePluginRef
 
 <template>
   <div class="flakepile-loading">
-    <div class="loading">Loading Flakepile "{{ plugin.meta.filename }}"...</div>
+    <div class="loading">{{ m.flakepileLoading({ name: plugin.meta.filename }) }}</div>
   </div>
 </template>
 

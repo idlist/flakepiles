@@ -1,0 +1,9 @@
+{
+  "flakepileLoading": "Loading Flakepile \"{name}\"...",
+  "flakepileSwapping": "Loading Flakes...",
+  "flakepileOops": "Oops...",
+  "flakepileOopsFile": "{name} cannot be loaded.",
+  "flakepileOopsMessage": "Please fix the error in the source file (as JSON) with an external editor.",
+  "noFlakes": "No Flakes.",
+  "noFlakesUnderFilter": "No Flakes under current filters."
+}

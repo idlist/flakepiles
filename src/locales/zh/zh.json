@@ -1,0 +1,9 @@
+{
+  "flakepileLoading": "正在加载纸片堆“{name}”……",
+  "flakepileSwapping": "正在加载纸片……",
+  "flakepileOops": "糟糕……",
+  "flakepileOopsFile": "无法加载 {name}。",
+  "flakepileOopsMessage": "请用外部编辑器修复 .flakes（JSON）源文件。",
+  "noFlakes": "没有纸片。",
+  "noFlakesUnderFilter": "在当前筛选条件下没有纸片。"
+}
