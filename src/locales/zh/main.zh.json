@@ -1,0 +1,12 @@
+{
+  "commandNewFlakepile": "新建纸片堆",
+  "fileMenuNewFlakepile": "新建纸片堆",
+  "defaultFilename": "未命名",
+  "fallbackViewTitle": "纸片堆视图",
+  "statusBarFlakeCount": "{count:num} 张纸片",
+  "noticeCreationFailed": "没能创建纸片堆。检查开发者控制台以获取详情。",
+  "noticeUnusedCacheCleared": "清理掉了 {count:num} 个纸片堆的缓存。",
+  "noticeAllCacheCleared": "清理掉了所有纸片堆的缓存。",
+  "noticeParseFailed": "无法解析纸片堆。检查开发者控制台以获取详情。",
+  "noticeLabelNameEmpty": "标签名不能为空。"
+}

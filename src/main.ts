@@ -4,6 +4,7 @@ import './styles/markdown.scss'
 import { get, set } from 'idb-keyval'
 import { addIcon, Notice, Plugin, TFolder } from 'obsidian'
 import { FlakepileView, VIEW_TYPE } from './custom-view'
+import { m } from './i18n'
 import { createFlakepile, type HeightCacheCollection, parseFlakepile } from './schemes/common'
 import { createPluginSettings, type FlakepilePluginSettings, FlakepileSettingTab } from './settings'
 import { dbKey } from './utils'
@@ -53,7 +54,7 @@ export default class FlakepilesPlugin extends Plugin {
 
       menu.addItem((item) => {
         item
-          .setTitle('New Flakepile')
+          .setTitle(m.fileMenuNewFlakepile())
           .setIcon('flakepile')
           .onClick(async () => {
             await this.createFlakepileFile(file)
@@ -64,7 +65,7 @@ export default class FlakepilesPlugin extends Plugin {
     // Register "New Flakepile" command.
     this.addCommand({
       id: 'new',
-      name: 'Create a new Flakepile',
+      name: m.commandNewFlakepile(),
       checkCallback: (checking) => {
         if (this.settings.enableCommands) {
           if (!checking) {
@@ -108,7 +109,7 @@ export default class FlakepilesPlugin extends Plugin {
       targetFolder = activeFile?.parent ?? this.app.vault.getRoot()
     }
 
-    const basename = 'Untitled'
+    const basename = m.defaultFilename()
     const extension = 'flakes'
     let filename = `${basename}.${extension}`
 
@@ -131,7 +132,7 @@ export default class FlakepilesPlugin extends Plugin {
 
       await this.app.workspace.getLeaf().openFile(newFile)
     } catch (e) {
-      new Notice('Failed to create Flakepile. Check dev console for more information.', 0)
+      new Notice(m.noticeCreationFailed(), 0)
       console.error('Failed to create Flakepile: ', e)
     }
   }
@@ -157,7 +158,7 @@ export default class FlakepilesPlugin extends Plugin {
   }
 
   updateFlakeCount(count: number) {
-    this.$flakeCount?.setText(`${count} Flake${count === 1 ? '' : 's'}`)
+    this.$flakeCount?.setText(m.statusBarFlakeCount({ count }))
   }
 
   async clearUnusedCache() {
@@ -184,12 +185,12 @@ export default class FlakepilesPlugin extends Plugin {
     }
 
     await set(dbKey, collection)
-    new Notice(`${count} unused cache cleared.`)
+    new Notice(m.noticeUnusedCacheCleared({ count }))
   }
 
   async clearAllCache() {
     await set(dbKey, {})
-    new Notice('All cache cleared.')
+    new Notice(m.noticeAllCacheCleared())
   }
 
   updateCustomFontSize() {

@@ -52,7 +52,7 @@
   "flakePin": "置顶",
   "flakeEdit": "编辑",
   "noticeCopied": "已复制。",
-  "noticeCopyFailed": "复制失败了。打开开发者控制台以查看详情。",
+  "noticeCopyFailed": "复制失败了。检查开发者控制台以获取详情。",
   "labelsManageTitle": "管理标签",
   "labelsAttachTitle": "添加标签",
   "noLabels": "没有标签。",

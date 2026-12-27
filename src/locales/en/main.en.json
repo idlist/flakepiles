@@ -1,0 +1,12 @@
+{
+  "commandNewFlakepile": "Create a new Flakepile",
+  "fileMenuNewFlakepile": "New Flakepile",
+  "defaultFilename": "Untitled",
+  "fallbackViewTitle": "Flakepile View",
+  "statusBarFlakeCount": "{count:one-other|one:# Flake|other:# Flakes}",
+  "noticeCreationFailed": "Failed to create Flakepile. Check dev console for more information.",
+  "noticeUnusedCacheCleared": "{count:num} unused cache cleared.",
+  "noticeAllCacheCleared": "All cache cleared.",
+  "noticeParseFailed": "Cannot parse the Flakepile. Check the dev console for more information.",
+  "noticeLabelNameEmpty": "Label name cannot be empty."
+}

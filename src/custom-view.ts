@@ -3,6 +3,7 @@ import { App, Keymap, MarkdownRenderer, Notice, TextFileView, type WorkspaceLeaf
 import { funnel } from 'remeda'
 import { type App as VueApp, type Component, createApp, reactive, ref, toRaw, watch, type WatchHandle } from 'vue'
 import FlakepileApp from './App.vue'
+import { m } from './i18n'
 import type FlakepilesPlugin from './main'
 import { dbKey, noopAsync, px } from './utils'
 
@@ -67,7 +68,7 @@ export class FlakepileView extends TextFileView {
   }
 
   getDisplayText() {
-    return this.file?.basename || 'Flakepile View'
+    return this.file?.basename || m.fallbackViewTitle()
   }
 
   async onOpen() {
@@ -186,7 +187,7 @@ export class FlakepileView extends TextFileView {
         this.meta.loadingError = e
       }
 
-      new Notice('Cannot parse the Flakepile. Check the dev console for more information.')
+      new Notice(m.noticeParseFailed())
       console.error('Cannot parse Flakepile: ', e)
       return
     }
@@ -442,7 +443,7 @@ export class FlakepileView extends TextFileView {
 
   private validateLabelName(name: string): boolean {
     if (name.length === 0) {
-      new Notice('Label name cannot be empty.')
+      new Notice(m.noticeLabelNameEmpty())
       return false
     }
 
