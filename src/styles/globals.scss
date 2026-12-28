@@ -14,7 +14,11 @@
 
   &:hover {
     color: var(--color-base-00);
-    background-color: color-mix(in oklch, var(--text-warning) 80%, transparent);
+    background-color: color-mix(
+      in oklch,
+      var(--text-warning) 80%,
+      var(--color-base-00)
+    );
   }
 }
 
@@ -24,12 +28,20 @@
 
   &:hover {
     color: var(--color-base-00);
-    background-color: color-mix(in oklch, var(--text-error) 80%, transparent);
+    background-color: color-mix(
+      in oklch,
+      var(--text-error) 80%,
+      var(--color-base-00)
+    );
   }
 
-  &.-disabled {
+  &.-disabled， &.-disabled:hover {
     color: var(--color-base-00);
-    background-color: color-mix(in oklch, var(--text-error) 50%, transparent);
+    background-color: color-mix(
+      in oklch,
+      var(--text-error) 50%,
+      var(--color-base-00)
+    );
   }
 }
 
@@ -39,7 +51,11 @@
 
   &:hover {
     color: var(--color-base-00);
-    background-color: color-mix(in oklch, var(--color-accent) 80%, transparent);
+    background-color: color-mix(
+      in oklch,
+      var(--color-accent) 80%,
+      var(--color-base-00)
+    );
   }
 }
 
