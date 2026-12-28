@@ -1,5 +1,9 @@
 # Changelog for version 1.0
 
+## 1.2.3
+
+- Tweaked some styles.
+
 ## 1.2.2
 
 - Fixed an errored key in i18n.
