@@ -97,6 +97,7 @@ export default defineConfig(({ mode }) => {
       virtualI18n({
         folder: './src/locales',
         defaultLocale: 'en',
+        fallbackLocale: 'en',
         type: 'static',
         dtsEmitPath: './src/virtual-i18n.d.ts',
       }),
